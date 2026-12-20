@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>麦秆成菱 · 针线生花 — 呈贡菱角草编与彝族刺绣纹样插画设计 H5</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f3ead9; --paper2:#ece0c9; --ink:#262019; --sub:#6b5d4c; --line:#d8c7a8;
+  --red:#9e2f2a; --gold:#c69a4e; --green:#5f7d55; --teal:#35717a; --plum:#745573;
+  --dark:#221b16; --dark2:#2c231c;
+  --ease:cubic-bezier(.2,.78,.2,1);
+  --mx:0; --my:0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Noto Sans SC',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--dark);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;height:100svh}
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.topbar{position:relative;z-index:50;flex:none;display:flex;justify-content:space-between;align-items:center;padding:11px 18px;background:rgba(34,27,22,.94);border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar .brand{font-family:'Noto Serif SC',serif;font-weight:700;font-size:14.5px;color:var(--paper);letter-spacing:.08em}
+.topbar .ch{font-size:12px;color:#c9b894;letter-spacing:.14em}
+.pbar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .5s var(--ease)}
+.deck{flex:1;min-height:0;position:relative;overflow:hidden;contain:layout paint}
+.deck.busy .page{pointer-events:none}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;background:var(--paper);color:var(--ink);visibility:hidden;pointer-events:none;opacity:0;transform:translate3d(0,0,0);backface-visibility:hidden}
+.page.active,.page.leaving{will-change:transform,opacity}
+.page.active{visibility:visible;pointer-events:auto;opacity:1}
+.page.leaving{visibility:visible;pointer-events:none}
+#ringFx{position:fixed;left:50%;top:50%;width:16px;height:16px;border-radius:50%;border:2px solid rgba(198,154,78,.9);box-shadow:0 0 18px rgba(198,154,78,.5);pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(0);will-change:transform,opacity}
+.par{transform:translate3d(calc(var(--mx,0) * 0.6px),calc(var(--my,0) * 0.6px),0);will-change:transform}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.page::-webkit-scrollbar{display:none}
+.page.dark{background:var(--dark);color:var(--paper)}
+.page.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 16% 12%,rgba(198,154,78,.14),transparent 42%),radial-gradient(circle at 86% 88%,rgba(158,47,42,.14),transparent 46%)}
+.page.light::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 90% 4%,rgba(198,154,78,.14),transparent 36%),radial-gradient(circle at 4% 96%,rgba(95,125,85,.10),transparent 40%)}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:26px 20px 60px;min-height:100%;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
+.wrap>*{flex-shrink:0}
+.p-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+.p-tag::before{content:"";width:22px;height:1px;background:var(--gold)}
+h2{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(24px,6.2vw,34px);line-height:1.34;margin-bottom:12px}
+.lead{font-size:14.5px;line-height:1.9;color:var(--sub);margin-bottom:14px}
+.page.dark .lead{color:#cdbf9f}
+.note{font-size:11.5px;line-height:1.8;color:var(--sub);border-left:2px solid var(--gold);padding-left:12px;margin-top:14px}
+.page.dark .note{color:#a9987a}
+.hint{font-size:12px;color:var(--red);letter-spacing:.06em;margin:6px 0 10px}
+.hint::before{content:"✦ ";font-size:10px}
+.page.dark .hint{color:#d9b878}
+
+/* 入场 */
+.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*75ms)}
+.rv-r{transform:translate3d(34px,0,0)}
+.rv-l{transform:translate3d(-34px,0,0)}
+.rv-s{transform:scale(.9)}
+.rv.in{opacity:1;transform:none}
+.page:not(.active) .rv{transition:none!important}
+.page:not(.active) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .petals{display:none}
+}
+.page.leaving{pointer-events:none}
+.page.leaving *{animation-play-state:paused!important}
+
+/* 动画库 */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes glowPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(198,154,78,.65)}70%{box-shadow:0 0 0 14px rgba(198,154,78,0)}100%{box-shadow:0 0 0 0 rgba(198,154,78,0)}}
+@keyframes ringOut{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes kenburns{0%{transform:scale(1.03)}50%{transform:scale(1.11)}100%{transform:scale(1.03)}}
+@keyframes popIn{0%{transform:scale(.86);opacity:.35}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes spinOnce{to{transform:rotate(360deg)}}
+@keyframes triPop{0%{opacity:0;transform:scale(.3) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes dashMove{to{stroke-dashoffset:-120}}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}12%{opacity:.85}100%{transform:translate3d(26px,320px,0) rotate(220deg);opacity:0}}
+@keyframes shimmer{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes fillUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.spin-slow{animation:spin 110s linear infinite}
+.spin-rev{animation:spinRev 140s linear infinite}
+.spin-mid{animation:spin 56s linear infinite}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty2{animation:floaty 6.6s ease-in-out infinite;animation-delay:-2.2s}
+.floaty3{animation:floaty 7.8s ease-in-out infinite;animation-delay:-4s}
+.sway{animation:sway 6s ease-in-out infinite;transform-origin:50% 92%}
+.breathe{animation:breathe 4.6s ease-in-out infinite}
+
+/* 图层舞台 */
+.stage{position:relative;width:min(78vw,340px);aspect-ratio:1/1;margin:6px auto 12px}
+.stage .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;transition:opacity .45s var(--ease)}
+.glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(198,154,78,.4),rgba(198,154,78,0) 66%);animation:glowPulse 5.5s ease-in-out infinite;pointer-events:none}
+.stage.paper{background:radial-gradient(circle at 50% 45%,#fff 0%,#efe4cf 62%,#e2d3b7 100%);border-radius:24px;box-shadow:0 20px 50px rgba(60,40,20,.18)}
+.legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.legend span{font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.55)}
+.page.dark .legend span{color:#cdbf9f;border-color:rgba(198,154,78,.35);background:rgba(255,255,255,.04)}
+
+/* 卡片 / 图片 */
+figure.card{margin:14px 0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(60,40,20,.16);position:relative}
+figure.card img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+figure.card figcaption{font-size:12px;color:var(--sub);padding:10px 14px;background:var(--paper2);line-height:1.7}
+.page.dark figure.card{background:#2c231c}
+.page.dark figure.card figcaption{background:#33281f;color:#b7a887}
+.kb{overflow:hidden}
+.kb img{animation:kenburns 15s ease-in-out infinite;will-change:transform}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* 封面 */
+.cover{padding:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden!important}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;animation:kenburns 22s ease-in-out infinite}
+.cover .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(34,27,22,.25),rgba(34,27,22,.9) 78%)}
+.cover-art{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(96vw,560px);height:min(96vw,560px);opacity:.5;pointer-events:none}
+.cover-art .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cover .inner{position:relative;z-index:3;padding:24px}
+.cover .kicker{font-size:12px;letter-spacing:.34em;color:#c9b894;margin-bottom:14px}
+.cover h1{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(36px,9.4vw,56px);line-height:1.3;letter-spacing:.06em}
+.cover h1 .char{display:inline-block;opacity:0;transform:translate3d(0,105%,0) rotateX(-80deg);backface-visibility:hidden;transition:opacity .5s var(--ease),transform .55s var(--ease)}
+.cover h1 .char.visible{opacity:1;transform:none}
+.cover .desc{font-size:13.5px;line-height:1.95;color:#d3c6a9;max-width:400px;margin:20px auto 0}
+.scroll-hint{margin-top:30px;font-size:11px;letter-spacing:.24em;color:#b7a17a;animation:bob 2.2s var(--ease) infinite}
+
+/* 导航 */
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.nav-card{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 14px;background:#fff;cursor:pointer;text-align:left;transition:transform .28s var(--ease),box-shadow .28s ease;overflow:hidden;font-family:inherit}
+.nav-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(60,40,20,.18)}
+.nav-card .thumb{position:absolute;right:-10px;bottom:-12px;width:78px;opacity:.2;transition:transform .5s var(--ease),opacity .4s ease;pointer-events:none}
+.nav-card:hover .thumb{transform:rotate(18deg) scale(1.12);opacity:.4}
+.nav-card .no{font-family:'Noto Serif SC',serif;color:var(--red);font-weight:700;font-size:12.5px;letter-spacing:.12em}
+.nav-card h3{font-family:'Noto Serif SC',serif;font-size:17px;margin:6px 0 5px;position:relative}
+.nav-card p{font-size:12px;color:var(--sub);line-height:1.7;position:relative;max-width:80%}
+
+/* 时间线 */
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.tl{position:relative;border:1px solid rgba(198,154,78,.32);border-radius:16px;padding:20px 18px;background:rgba(255,255,255,.045);overflow:hidden;transition:transform .3s var(--ease),border-color .3s ease}
+.tl:hover{transform:translateY(-4px);border-color:rgba(198,154,78,.7)}
+.tl .yr{font-family:'Noto Serif SC',serif;font-size:30px;color:var(--gold);font-weight:900;letter-spacing:.04em}
+.tl h4{font-size:15px;margin:8px 0 6px;color:var(--paper)}
+.tl p{font-size:12.5px;color:#b7a887;line-height:1.85}
+.tl .tag{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(198,154,78,.4);border-radius:999px;padding:4px 12px}
+
+/* 工序 chips */
+.steps{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.step{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:13px;color:var(--ink);cursor:pointer;transition:all .3s var(--ease);font-family:inherit}
+.page.dark .step{background:rgba(255,255,255,.05);border-color:rgba(198,154,78,.32);color:#d9cdb4}
+.step.on{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px rgba(158,47,43,.35)}
+.page.dark .step.on{background:var(--gold);color:var(--dark);border-color:var(--gold);box-shadow:0 10px 24px rgba(198,154,78,.3)}
+.caption-box{margin-top:10px;border-radius:14px;padding:15px 16px;background:#fff;border:1px solid var(--line);font-size:13.5px;line-height:1.8;color:var(--sub);min-height:64px}
+.page.dark .caption-box{background:rgba(255,255,255,.05);border-color:rgba(198,154,78,.28);color:#cdbf9f}
+.caption-box b{color:var(--ink);font-family:'Noto Serif SC',serif}
+.page.dark .caption-box b{color:var(--gold)}
+
+/* 翻牌 */
+.flip{perspective:900px;height:156px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .65s var(--ease);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;text-align:center}
+.flip .front{background:rgba(255,255,255,.06);border:1px solid rgba(198,154,78,.34);color:var(--paper)}
+.flip .front b{font-family:'Noto Serif SC',serif;font-size:16px;letter-spacing:.04em;margin-bottom:6px;color:var(--gold)}
+.flip .front i{font-style:normal;font-size:11px;color:#a9987a;letter-spacing:.1em}
+.flip .front .orb{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:var(--gold);font-family:'Noto Serif SC',serif;font-size:16px}
+.flip .back{background:var(--red);color:#fff;transform:rotateY(180deg);font-size:12.5px;line-height:1.8;padding:16px}
+
+/* 染色 chips */
+.dye-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.dye{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.dye .liquid{height:66px;position:relative;overflow:hidden}
+.dye .liquid i{position:absolute;inset:0;transform-origin:bottom;transform:scaleY(0)}
+.page.active .dye .liquid i{animation:fillUp 1s var(--ease) forwards;animation-delay:calc(var(--i,0)*.22s + .3s)}
+.dye span{display:block;padding:9px 12px;font-size:12px;color:var(--sub);line-height:1.6}
+
+/* 三角编织动画 */
+.chain{width:100%;max-width:420px;display:block;margin:8px auto 0}
+.chain .tri{opacity:0;transform-box:fill-box;transform-origin:center}
+.chain.go .tri{animation:triPop .55s var(--ease) both;animation-delay:calc(var(--i)*.1s)}
+.chain .thread{stroke-dasharray:320;stroke-dashoffset:320}
+.chain.go .thread{animation:threadDraw 1.4s var(--ease) .2s forwards}
+@keyframes threadDraw{to{stroke-dashoffset:0}}
+
+/* 放大镜 */
+.zoomable{position:relative;overflow:hidden;border-radius:16px;cursor:zoom-in;background:#fff;box-shadow:0 18px 50px rgba(60,40,20,.16)}
+.zoomable img{width:100%;display:block;transition:transform .65s var(--ease);transform-origin:var(--zx,50%) var(--zy,50%)}
+.zoomable.zoom img{transform:scale(1.9)}
+.zoomable .zlabel{position:absolute;left:12px;bottom:12px;font-size:11.5px;background:rgba(34,27,22,.72);color:#f3ead9;padding:5px 10px;border-radius:999px;pointer-events:none}
+
+/* 母题舞台 */
+.motif-stage{position:relative;width:min(66vw,280px);aspect-ratio:1;margin:8px auto 10px;cursor:pointer}
+.motif-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
+.motif-stage .halo{position:absolute;inset:-8%;border-radius:50%;border:1px dashed rgba(198,154,78,.55);animation:spin 40s linear infinite}
+.motif-stage .halo2{position:absolute;inset:2%;border-radius:50%;border:1px dotted rgba(158,47,42,.4);animation:spinRev 30s linear infinite}
+.tap-spin .main{animation:sway 6s ease-in-out infinite;transform-origin:50% 60%}
+.tap-spin.spin-now .main{animation:spinOnce .9s var(--ease)}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals img{position:absolute;top:0;width:34px;opacity:0;animation:fall 7s linear infinite;animation-delay:calc(var(--i)*1.7s)}
+.petals img:nth-child(1){left:12%}
+.petals img:nth-child(2){left:36%;width:26px}
+.petals img:nth-child(3){left:62%;width:30px}
+.petals img:nth-child(4){left:84%;width:22px}
+
+/* 动物 / 母题库 / 线稿三枚 */
+.animal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px;align-items:end}
+.animal{border:1px solid rgba(198,154,78,.3);background:rgba(255,255,255,.04);border-radius:18px;padding:10px 6px 8px;cursor:pointer;text-align:center;transition:all .35s var(--ease);font-family:inherit}
+.animal img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .45s var(--ease)}
+.animal span{display:block;font-size:12px;color:#b7a887;margin-top:4px}
+.animal.on{border-color:var(--gold);background:rgba(198,154,78,.12);transform:translateY(-5px)}
+.animal.on img{transform:scale(1.14)}
+.animal.on span{color:var(--gold)}
+.sk-card{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff,#eadfc9);border:1px solid var(--line);aspect-ratio:1/1}
+.sk-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
+.sk-card .over{opacity:0;transform:scale(.8) rotate(-30deg);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.sk-card.rose-on .over{opacity:1;transform:none}
+.sk-card span{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11.5px;color:var(--sub);padding:7px 0;background:rgba(243,234,217,.82);z-index:3}
+
+/* 针法 */
+.stitch-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.st{border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px 8px;cursor:pointer;text-align:center;transition:all .3s var(--ease);font-family:inherit}
+.st img{width:100%;max-width:88px;margin:0 auto;display:block;transition:transform .4s var(--ease)}
+.st span{display:block;font-size:12.5px;margin-top:6px;color:var(--ink);font-family:'Noto Serif SC',serif}
+.st.on{border-color:var(--red);transform:translateY(-4px);box-shadow:0 12px 28px rgba(158,47,43,.22)}
+.st.on img{transform:scale(1.12) rotate(-4deg)}
+.stitch-line{width:100%;height:26px;margin:4px 0 2px;display:block}
+.stitch-line path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 10;animation:dashMove 2.4s linear infinite}
+
+/* 色彩页 */
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.col{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);cursor:pointer;display:flex;align-items:center;gap:9px;color:#d9cdb4;font-size:12.5px;transition:all .3s var(--ease);font-family:inherit}
+.col i{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
+.col.on{border-color:var(--gold);background:rgba(198,154,78,.14);color:var(--paper);transform:translateY(-3px)}
+.col-big{display:flex;align-items:center;gap:16px;border-radius:18px;padding:18px;background:rgba(255,255,255,.05);border:1px solid rgba(198,154,78,.28);margin-top:6px}
+.col-big .dot{width:62px;height:62px;border-radius:50%;flex:none;box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 30px rgba(198,154,78,.2);transition:background .4s ease}
+.col-big h4{font-family:'Noto Serif SC',serif;font-size:19px;margin-bottom:4px;color:var(--paper)}
+.col-big p{font-size:12.5px;color:#b7a887;line-height:1.7}
+
+/* 图层开关 */
+.layer-toggles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 10px}
+.lt{border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;padding:7px 14px;cursor:pointer;color:var(--sub);display:inline-flex;align-items:center;gap:6px;transition:all .3s var(--ease);font-family:inherit}
+.lt i{width:8px;height:8px;border-radius:50%;background:#c9b79a;transition:background .3s ease}
+.lt.on{color:var(--ink);border-color:var(--gold)}
+.lt.on i{background:var(--gold)}
+.stage .layer.hide{opacity:0!important;transform:scale(.86);pointer-events:none}
+.sk-stack .sk{opacity:0;transition:opacity .4s var(--ease)}
+.sk-stack .sk.on{opacity:1}
+.rset{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(.86) rotate(-8deg);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+.rset.on{opacity:1;visibility:visible;transform:none}
+.rset:not(.on) img{animation-play-state:paused!important}
+.rset img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage .sk{opacity:0;visibility:hidden;transition:opacity .45s var(--ease)}
+.stage .sk.on{opacity:1;visibility:visible}
+.stage.fade-sk .sk.on{opacity:.55}
+
+/* 对比滑块 */
+.cmp{position:relative;width:min(84vw,380px);aspect-ratio:1;margin:6px auto 10px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff,#e9dcc4);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cmp .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
+.cmp .top{clip-path:inset(0 0 0 var(--cut,50%))}
+.cmp .divider{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--red);box-shadow:0 0 12px rgba(158,47,43,.6)}
+.cmp .knob{position:absolute;top:50%;left:var(--cut,50%);width:34px;height:34px;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;box-shadow:0 6px 18px rgba(158,47,43,.5);pointer-events:none}
+.cmp-labels{display:flex;justify-content:space-between;font-size:12px;color:#b7a887;margin-top:2px}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* 边饰跑马灯 */
+.marquee{overflow:hidden;border-radius:14px;background:#fbf6ea;margin:10px 0;padding:4px 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.marquee .track{display:flex;width:200%;animation:marquee 30s linear infinite;will-change:transform}
+.marquee.rev .track{animation:marqueeRev 36s linear infinite}
+.marquee .track img{width:50%;display:block;flex:none}
+.paused .track{animation-play-state:paused!important}
+
+/* 热点 */
+.hs-wrap{position:relative;width:min(80vw,360px);aspect-ratio:1;margin:6px auto 4px}
+.hs-wrap .stage{position:absolute;inset:0;width:100%;margin:0}
+.hs{position:absolute;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--red);font-family:'Noto Serif SC',serif;font-weight:700;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),background .3s ease;padding:0}
+.hs::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(198,154,78,.8);pointer-events:none;animation:ringOut 2.4s ease-out infinite;will-change:transform,opacity}
+.hs.on{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.18)}
+.info-panel{border-radius:16px;background:#fff;border:1px solid var(--line);padding:16px 18px;min-height:92px;box-shadow:0 12px 30px rgba(60,40,20,.08)}
+.info-panel h4{font-family:'Noto Serif SC',serif;color:var(--red);font-size:16px;margin-bottom:4px}
+.info-panel p{font-size:13.5px;line-height:1.8;color:var(--sub)}
+
+/* 母题库 */
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.lib{border:1px solid rgba(198,154,78,.28);background:rgba(255,255,255,.04);border-radius:16px;padding:10px 6px 8px;cursor:pointer;text-align:center;transition:all .3s var(--ease);font-family:inherit}
+.lib img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .5s var(--ease)}
+.lib span{display:block;margin-top:4px;font-size:12px;color:#b7a887}
+.lib.on{border-color:var(--gold);background:rgba(198,154,78,.13);transform:translateY(-4px)}
+.lib.on img{transform:scale(1.12) rotate(-5deg)}
+.lib.on span{color:var(--gold)}
+
+/* 共创 */
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 12px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;cursor:pointer;transition:all .25s var(--ease);color:var(--ink);font-family:inherit}
+.opt.on{background:var(--dark);color:var(--paper);border-color:var(--dark);transform:translateY(-2px);box-shadow:0 10px 22px rgba(34,27,22,.25)}
+.opt-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}
+.opt-thumb{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;cursor:pointer;transition:all .28s var(--ease);text-align:center;font-family:inherit}
+.page.dark .opt-thumb{background:rgba(255,255,255,.05);border-color:rgba(198,154,78,.3)}
+.opt-thumb img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.opt-thumb span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.page.dark .opt-thumb span{color:#b7a887}
+.opt-thumb.on{border-color:var(--red);box-shadow:0 12px 26px rgba(158,47,43,.22);transform:translateY(-4px)}
+.page.dark .opt-thumb.on{border-color:var(--gold)}
+.opt-thumb.on span{color:var(--red);font-weight:500}
+.page.dark .opt-thumb.on span{color:var(--gold)}
+.step-badge{font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:.2em;color:var(--red);margin-bottom:4px}
+.page.dark .step-badge{color:var(--gold)}
+.sign-card{margin-top:12px;border:1px dashed var(--gold);border-radius:16px;padding:16px 18px;background:#fff}
+.sign-card h4{font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:6px;color:var(--ink)}
+.sign-card p{font-size:12.5px;line-height:1.85;color:var(--sub)}
+.tint{position:absolute;inset:0;border-radius:24px;mix-blend-mode:multiply;background:var(--tint,rgba(158,47,42,.16));transition:background .5s ease;pointer-events:none}
+.stage.pop{animation:popIn .45s var(--ease)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--red);background:var(--red);color:#fff;border-radius:999px;padding:11px 20px;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease);font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(158,47,43,.3)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.page.dark .btn.ghost{color:var(--gold);border-color:var(--gold)}
+
+/* 色条 */
+.bars{margin-top:12px;display:flex;flex-direction:column;gap:11px}
+.bar{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;font-size:12.5px;color:var(--sub)}
+.bar .track{height:14px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--line);background:#fff}
+.bar .track i{display:block;height:100%;width:0;transition:width 1s var(--ease);transition-delay:calc(var(--i,0)*.18s + .3s)}
+.page.active .bar .track i{width:var(--w)}
+
+/* 海报墙 */
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.poster-btn{border:0;padding:0;cursor:pointer;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(60,40,20,.15);transition:transform .35s var(--ease),box-shadow .35s ease;text-align:center;font-family:inherit}
+.poster-btn:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 20px 40px rgba(60,40,20,.24)}
+.poster-btn img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.poster-btn span{display:block;font-size:11.5px;padding:8px 4px;color:var(--sub);background:var(--paper2)}
+.ser-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.ser-thumb{border:1px solid rgba(198,154,78,.3);border-radius:10px;overflow:hidden;background:#2c231c;padding:0;cursor:pointer;transition:transform .3s var(--ease),border-color .3s ease}
+.ser-thumb img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.ser-thumb:hover{transform:translateY(-4px) scale(1.04);border-color:var(--gold)}
+.series-frame{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.series-frame img{width:100%;display:block;transition:transform .9s var(--ease)}
+.series-frame:hover img{transform:scale(1.06)}
+.series-frame .shimmer{position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));animation:shimmer 6s ease-in-out infinite;pointer-events:none}
+.yi-frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.4)}
+.yi-frame img{width:100%;display:block;animation:breathe 7s ease-in-out infinite}
+
+/* 来源 */
+.src-list{margin:12px 0}
+.src-list li{list-style:none;font-size:12.5px;line-height:1.85;color:#b7a887;padding:8px 0 8px 16px;border-bottom:1px dashed rgba(198,154,78,.22);position:relative}
+.src-list li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.credit{text-align:center;margin-top:18px}
+.credit .school{font-family:'Noto Serif SC',serif;font-size:18px;letter-spacing:.1em;color:var(--paper)}
+.credit .meta{font-size:12px;color:#a9987a;margin-top:8px;line-height:1.9}
+.qr{position:relative;width:116px;height:116px;border:1px solid rgba(198,154,78,.5);border-radius:14px;margin:16px 0 0;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:5px;cursor:pointer}
+.qr::after{content:"";position:absolute;inset:-1px;border-radius:14px;border:1.5px solid rgba(198,154,78,.8);pointer-events:none;animation:ringOut 3s ease-out infinite;will-change:transform,opacity}
+.qr img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px}
+.qr-cap{display:block;font-size:11px;color:#a9987a;margin-top:8px;letter-spacing:.06em}
+
+/* 顶栏外组件 */
+#fx{position:fixed;inset:0;z-index:28;pointer-events:none}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:6px}
+.dots button{width:7px;height:7px;border-radius:50%;border:0;background:#8a7558;opacity:.55;cursor:pointer;padding:0;transition:all .3s var(--ease)}
+.dots button.on{opacity:1;background:var(--gold);transform:scale(1.5)}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#2c231c;color:var(--paper);padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;transition:all .35s var(--ease);z-index:95;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 右下角工作室水印（避开发布平台在底部 20px 处的标识，上移置于其上方） */
+.wm{position:fixed;right:16px;bottom:54px;z-index:90;pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(26,20,15,.58);border:1px solid rgba(198,154,78,.42);color:#e9dcc4;font-family:'Noto Serif SC',serif;font-size:11px;letter-spacing:.16em;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.18);opacity:.88}
+.wm i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);display:block;flex:none}
+.wm span{display:block}
+.modal{position:fixed;inset:0;z-index:85;background:rgba(18,14,11,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s;padding:24px}
+.modal.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.modal .modal-body{position:relative;width:min(76vw,340px);aspect-ratio:1/1;border-radius:24px;background:radial-gradient(circle at 50% 45%,#fff,#e9dcc4);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.modal .modal-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.modal .modal-body .modal-img{width:100%;height:100%;object-fit:contain;border-radius:24px;position:relative}
+.modal .modal-cap{color:#e8dcc4;font-size:13.5px;letter-spacing:.06em;text-align:center;max-width:78vw;line-height:1.7}
+.modal .modal-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:16px;cursor:pointer}
+
+/* 文创实物展示（第 31 屏） */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.pcard{position:relative;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:radial-gradient(circle at 50% 38%,#fff 0%,#efe4cf 60%,#ddcbab 100%);padding:8px 6px 10px;cursor:pointer;font-family:inherit;overflow:hidden;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .4s var(--ease),box-shadow .4s ease}
+.page .pcard.rv{transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*75ms)}
+.page .pcard.rv.in{transition:opacity .6s var(--ease),transform .4s var(--ease),box-shadow .4s ease;transition-delay:0s}
+.pcard:hover,.pcard.spot{transform:translateY(-4px);box-shadow:0 0 0 2px var(--gold),0 18px 36px rgba(0,0,0,.5)}
+.pc-stage{position:relative;display:block;width:100%;aspect-ratio:1/1}
+.phalo{position:absolute;inset:5%;border-radius:50%;border:1px dashed rgba(198,154,78,.7);pointer-events:none;animation:spin 26s linear infinite}
+.phalo::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(158,47,42,.16)}
+.pimg{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;transition:transform .45s var(--ease);will-change:transform}
+.pcard.spot .pimg{transform:translateY(-5px) scale(1.05) rotate(-2deg)}
+.pcard:active .pimg{transform:scale(.96)}
+.pcard .pname{display:block;font-family:'Noto Serif SC',serif;font-weight:700;font-size:13.5px;color:var(--ink);margin-top:2px}
+.pcard .psub{display:block;font-size:10.5px;color:var(--sub);margin-top:2px;letter-spacing:.04em}
+.pcard.spot .pname{color:var(--red)}
+
+/* 文创分层弹层 */
+.pmodal{position:fixed;inset:0;z-index:88;background:rgba(14,10,8,.95);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s}
+.pmodal.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.pm-box{width:min(94vw,440px);max-height:96svh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;position:relative;border-radius:24px;background:linear-gradient(180deg,#2e251d,#221b16);border:1px solid rgba(198,154,78,.3);padding:14px 14px 16px;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:translateY(22px) scale(.96);opacity:.4;transition:transform .45s var(--ease),opacity .45s var(--ease)}
+.pm-box::-webkit-scrollbar{display:none}
+.pmodal.on .pm-box{transform:none;opacity:1}
+.pm-x{position:absolute;top:10px;right:10px;z-index:6;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(20,14,10,.55);color:#fff;font-size:14px;cursor:pointer;line-height:1}
+.pm-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:52svh;margin:0 auto;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff 0%,#efe4cf 58%,#dccaa9 100%);box-shadow:inset 0 0 0 1px rgba(198,154,78,.25),0 16px 40px rgba(0,0,0,.45);perspective:900px}
+.pm-stage.pop{animation:popIn .5s var(--ease)}
+.pm-stage .pset{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.pm-stage .pset.on{opacity:1}
+.pm-stage .pat{position:absolute;left:4%;top:4%;width:92%;height:92%;opacity:.30;pointer-events:none;animation:spin 46s linear infinite;transition:transform .8s var(--ease),opacity .55s ease;transform-origin:50% 50%;will-change:transform,opacity}
+.pm-stage .pat img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pm-stage .pring{position:absolute;left:8%;top:8%;width:84%;height:84%;border-radius:50%;border:1.5px dashed rgba(198,154,78,.7);pointer-events:none;animation:spinRev 30s linear infinite;transition:transform .8s var(--ease),opacity .5s ease;will-change:transform}
+.pm-stage .pring::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(158,47,42,.22)}
+.pm-stage .pshadow{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;pointer-events:none;animation:shBreathe 4.2s ease-in-out infinite;transition:opacity .5s ease,transform .8s var(--ease);will-change:transform,opacity}
+.pm-stage .pprod{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;pointer-events:none;animation:floaty 5s ease-in-out infinite;transition:opacity .5s ease,transform .8s var(--ease);will-change:transform,opacity}
+.pm-stage .pset.pop .pprod{animation:popIn .55s var(--ease),floaty 5s ease-in-out .55s infinite}
+@keyframes shBreathe{0%,100%{opacity:.55}50%{opacity:.32}}
+.pm-stage.hide-pat .pat{opacity:0!important}
+.pm-stage.hide-shadow .pshadow{opacity:0!important}
+.pm-stage.hide-prod .pprod{opacity:0!important}
+.pm-stage.split .pat{transform:translate3d(-20%,0,0) rotate(16deg) scale(.66);opacity:.95}
+.pm-stage.split .pring{animation:none;transform:translate3d(-20%,0,0) scale(.62)}
+.pm-stage.split .pset .pprod{animation:none!important;transform:translate3d(20%,0,0) scale(.66) rotate(2deg)}
+.pm-stage.split .pshadow{animation:none;transform:translate3d(20%,8%,0) scale(.6)}
+.pm-info{margin-top:12px;padding:0 4px}
+.pm-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pm-no{font-family:'Noto Serif SC',serif;font-size:11.5px;letter-spacing:.18em;color:var(--gold)}
+.pm-info h3{font-family:'Noto Serif SC',serif;font-weight:700;font-size:18px;color:var(--paper);line-height:1.4}
+.pm-meta{font-size:12px;color:#c9b894;margin-top:4px;letter-spacing:.02em}
+.pm-desc{font-size:13px;line-height:1.85;color:#cdbf9f;margin-top:7px}
+.pm-toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pm-foot{display:flex;gap:10px;margin-top:14px}
+.pm-btn{flex:1;border:1px solid rgba(198,154,78,.55);background:transparent;color:var(--paper);border-radius:999px;padding:10px 12px;font-size:13px;letter-spacing:.04em;cursor:pointer;font-family:inherit;transition:all .3s var(--ease)}
+.pm-btn:hover{background:rgba(198,154,78,.18);transform:translateY(-1px)}
+.pm-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:500}
+.pm-btn.gold:hover{box-shadow:0 10px 22px rgba(198,154,78,.35)}
+@media (min-width:620px){
+  .pgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:560px){
+  .row2,.timeline{grid-template-columns:1fr}
+  .wrap{padding:20px 16px 56px}
+  .ser-thumbs{grid-template-columns:repeat(3,1fr)}
+  .col{font-size:11.5px;padding:8px}
+  .dots{gap:5px;right:6px}
+  .dots button{width:6px;height:6px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">麦秆成菱 · 针线生花</span>
+  <span class="ch" id="chapter">缘起</span>
+  <i class="pbar" id="pbar"></i>
+</header>
+
+<div class="deck" id="deck">
+
+<!-- ===== 01 封面 ===== -->
+<section class="page dark cover active" data-ch="启动">
+  <img class="bg" src="assets/opt/bg-start.webp" alt="麦秆与绣线向中心靠拢的启动背景" decoding="async" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="cover-art par">
+    <img class="layer spin-slow" src="assets/layers/rosette-1-ring.webp" alt="" decoding="async" fetchpriority="high">
+    <img class="layer spin-rev" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high">
+  </div>
+  <div class="wrap inner">
+    <div class="kicker rv">呈贡菱角草编 × 彝族刺绣 · 纹样插画设计</div>
+    <h1 id="mainTitle">麦秆成菱 · 针线生花</h1>
+    <p class="desc rv" style="--i:10">一秆麦，编出三角的秩序；一根针，绣出山川的记忆。在这里，看两种手艺长成同一枚纹样。</p>
+    <div class="scroll-hint rv" style="--i:12">上 滑 · 进 入 ↓</div>
+  </div>
+</section>
+
+<!-- ===== 02 主题 ===== -->
+<section class="page dark" data-ch="主题">
+  <div class="wrap">
+    <div class="p-tag rv">H5 主题</div>
+    <h2 class="rv" style="--i:1">麦秆成骨架，针线生花纹</h2>
+    <p class="lead rv" style="--i:2">“成菱”是草编从一根麦秆到一串挂饰的成型，“生花”是彝绣把山川图腾缝上衣裳。主题指向两种手艺的相遇与转化：让骨架、母题与色彩彼此成全，而不是把元素拼贴在一起。</p>
+    <div class="stage rv rv-s" style="--i:3">
+      <div class="glow"></div>
+      <img class="layer spin-mid" src="assets/opt/skeleton-tri.webp" alt="三角串联骨架线稿层" style="opacity:.55" decoding="async" fetchpriority="low">
+      <img class="layer spin-rev" src="assets/layers/rosette-1-ring.webp" alt="团花外环层" decoding="async" fetchpriority="high">
+      <img class="layer spin-mid" src="assets/layers/rosette-1-core.webp" alt="团花花心层" decoding="async" fetchpriority="high">
+    </div>
+    <div class="legend rv" style="--i:4"><span>透明分层 · 骨架</span><span>团花外环</span><span>花心母题</span></div>
+    <p class="note rv" style="--i:5">本设计为传统纹样的现代插画转译，不是工艺还原；工艺、色彩与寓意以公开资料和实地调研为准。</p>
+  </div>
+</section>
+
+<!-- ===== 03 导航 ===== -->
+<section class="page light" data-ch="导航">
+  <div class="wrap">
+    <div class="p-tag rv">章节导航</div>
+    <h2 class="rv" style="--i:1">六章一条路</h2>
+    <p class="lead rv" style="--i:2">先知道它们从哪里来，再看懂纹样里的针线与麦秆，最后亲手生成一枚属于自己的纹样。</p>
+    <div class="nav-grid">
+      <button class="nav-card rv" style="--i:3" data-go="3"><img class="thumb" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high"><span class="no">第一章</span><h3>缘起</h3><p>呈贡村落与两种非遗身份、材料认知</p></button>
+      <button class="nav-card rv" style="--i:4" data-go="6"><img class="thumb" src="assets/opt/skeleton-tri.webp" alt="" decoding="async" fetchpriority="low"><span class="no">第二章</span><h3>识菱角</h3><p>草编工序、三角形骨架与传统造型</p></button>
+      <button class="nav-card rv" style="--i:5" data-go="12"><img class="thumb" src="assets/layers/motif-fire.webp" alt="" decoding="async" fetchpriority="low"><span class="no">第三章</span><h3>读绣纹</h3><p>彝绣母题、针法与色彩语言</p></button>
+      <button class="nav-card rv" style="--i:6" data-go="18"><img class="thumb" src="assets/layers/rosette-2-ring.webp" alt="" decoding="async" fetchpriority="low"><span class="no">第四章</span><h3>见融合</h3><p>设计方法、系列纹样、色彩与边饰解析</p></button>
+      <button class="nav-card rv" style="--i:7" data-go="26"><img class="thumb" src="assets/layers/motif-butterfly.webp" alt="" decoding="async" fetchpriority="low"><span class="no">第五章</span><h3>共创作</h3><p>选骨架、选母题、配色生成专属纹样</p></button>
+      <button class="nav-card rv" style="--i:8" data-go="31"><img class="thumb" src="assets/layers/poster-1.webp" alt="" decoding="async" fetchpriority="low"><span class="no">第六章</span><h3>致传承</h3><p>文创实物、海报墙、来源致谢与分享</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 村落 ===== -->
+<section class="page light" data-ch="缘起">
+  <div class="wrap">
+    <div class="p-tag rv">第一章 · 缘起</div>
+    <h2 class="rv" style="--i:1">呈贡坝区，门楣上的菱角</h2>
+    <p class="lead rv" style="--i:2">草编菱角流传于昆明市呈贡区乌龙街道上可乐村一带。过去人们忙时务农、闲时编菱角，手艺留在村巷与门楣之间。</p>
+    <div class="hint rv" style="--i:3">轻触画面上的光点，看三个生活场景</div>
+    <div class="card kb rv" style="--i:4;position:relative;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 18px 50px rgba(60,40,20,.16)" id="villageBox">
+      <img src="assets/opt/village.webp" alt="呈贡坝区村落、田畴与门楣挂饰的手绘插画" style="width:100%;display:block" decoding="async" fetchpriority="low">
+      <button class="hs" style="left:24%;top:52%" data-cap="坝区田畴：麦秆生长的地方，也是这门手艺的来处。" aria-label="田畴">1</button>
+      <button class="hs" style="left:66%;top:16%" data-cap="门楣挂饰：三角单元串联成串，寄托平安吉利的心愿。" aria-label="门楣挂饰">2</button>
+      <button class="hs" style="left:44%;top:74%" data-cap="村巷水边：忙时务农、闲时编菱角，手艺就在日常里。" aria-label="村巷">3</button>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="villageCap">点一点光点，看看村落、门楣与水边的故事。</div>
+    <p class="note rv" style="--i:6">村落插画为手绘式意象，地图仅作文化方位示意，不绘制精确行政区划边界。</p>
+  </div>
+</section>
+
+<!-- ===== 05 非遗时间线 ===== -->
+<section class="page dark" data-ch="缘起">
+  <div class="wrap">
+    <div class="p-tag rv">非遗身份</div>
+    <h2 class="rv" style="--i:1">两种被列入名录的手艺</h2>
+    <p class="lead rv" style="--i:2">H5 把两种非遗放在同一个展示现场：一边是坝区麦秆里长出的地方手艺，一边是针线传承的民族纹样。</p>
+    <div class="timeline">
+      <div class="tl rv rv-l" style="--i:3"><div class="yr">2013</div><h4>呈贡菱角编制技艺</h4><p>据公开资料，列入云南省第三批省级非物质文化遗产代表性项目名录，流传于呈贡区乌龙街道上可乐村一带。</p><span class="tag">省级非遗 · 云南</span></div>
+      <div class="tl rv rv-r" style="--i:4"><div class="yr">2008</div><h4>彝族刺绣相关项目</h4><p>据公开报道，列入第二批国家级非物质文化遗产代表性项目名录；具体以国家级名录公布名称为准。</p><span class="tag">国家级非遗 · 彝绣</span></div>
+    </div>
+    <p class="note rv" style="--i:5">彝绣支系众多、地域差异较大，本页面用语保持概括，不把不同支系、不同地区的纹样混为一谈。</p>
+  </div>
+</section>
+
+<!-- ===== 06 材料 ===== -->
+<section class="page light" data-ch="缘起">
+  <div class="wrap">
+    <div class="p-tag rv">材料相遇</div>
+    <h2 class="rv" style="--i:1">秆的骨架，线的纹理</h2>
+    <p class="lead rv" style="--i:2">麦秆光亮、细腻、韧性好，适合编绕；绣线细密、层层叠叠，能把图腾与花草缝进布面。纹样插画让秆的骨架与线的纹理互相借用。</p>
+    <div class="opts rv" style="--i:3">
+      <button class="opt on" data-spot="left">看麦秆 · 骨架</button>
+      <button class="opt" data-spot="right">看绣线 · 纹理</button>
+    </div>
+    <div class="kb rv" style="--i:4;position:relative;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 18px 50px rgba(60,40,20,.16)" id="matBox">
+      <img src="assets/opt/materials.webp" alt="左侧麦秆剖条与右侧彩线绣布的对照插画" style="width:100%;display:block" decoding="async" fetchpriority="low">
+      <div id="matSpot" style="position:absolute;top:0;bottom:0;left:0;width:50%;background:radial-gradient(circle at 50% 50%,rgba(255,246,220,.36),rgba(255,246,220,0) 70%);transition:left .6s cubic-bezier(.2,.78,.2,1);pointer-events:none"></div>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="matCap"><b>麦秆</b>　秆条剖细、编成三角，再串联成串——它是纹样的骨架与秩序。</div>
+    <p class="note rv" style="--i:6">材料特写为艺术再现，不替代真实材料标本拍摄；材料描述依据公开资料。</p>
+  </div>
+</section>
+
+<!-- ===== 07 工序地图 ===== -->
+<section class="page light" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">第二章 · 识菱角</div>
+    <h2 class="rv" style="--i:1">从麦秆到挂饰的工序地图</h2>
+    <p class="lead rv" style="--i:2">据公开报道，呈贡菱角从麦秆到挂饰要经过选麦秆、下料、浸泡、染色、编织、串联等 <b>13 道工艺流程</b>。光点会自己向前走，也可以点任意一步细看。</p>
+    <div class="steps rv" style="--i:3" id="procSteps">
+      <button class="step" data-cap="挑韧性好、粗细匀的麦秆。">选麦秆</button>
+      <button class="step" data-cap="去掉节疤，只留光洁的秆段。">去节</button>
+      <button class="step" data-cap="泡软秆条，方便弯折、不易断裂。">浸泡</button>
+      <button class="step" data-cap="按造型需要截取长短。">下料</button>
+      <button class="step" data-cap="染成红、黄、绿等节令色。">煮染</button>
+      <button class="step" data-cap="晾晒定色，秆条更挺括。">晒干</button>
+      <button class="step" data-cap="把秆条剖细，便于编绕。">剖开</button>
+      <button class="step" data-cap="折绕成等边三角形单元。">编织</button>
+      <button class="step" data-cap="用线把三角单元串成挂饰。">串联</button>
+    </div>
+    <div class="caption-box rv" style="--i:4" id="procCap"><b>工序 1 / 9</b>　挑韧性好、粗细匀的麦秆。</div>
+    <p class="note rv" style="--i:5">公开报道列明 13 道工艺流程；此处点亮的是报道中提到的 9 个关键环节，其余以传承人记录与田野调查为准。</p>
+  </div>
+</section>
+
+<!-- ===== 08 备料 ===== -->
+<section class="page dark" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">工序深读 · 备料</div>
+    <h2 class="rv" style="--i:1">秆料齐整，三角才端正</h2>
+    <p class="lead rv" style="--i:2">先选韧性好的麦秆，去掉节疤，泡软后再按需要下料。秆料整理得齐整，后面编出来的三角形才光滑端正。</p>
+    <div class="hint rv" style="--i:3">轻触卡片翻面</div>
+    <div class="row3 rv" style="--i:4">
+      <div class="flip" tabindex="0"><div class="inner"><div class="face front"><span class="orb">一</span><b>选秆 · 去节</b><i>翻面看要点</i></div><div class="face back">挑韧性好的麦秆，去节疤，留光洁匀称的秆段。</div></div></div>
+      <div class="flip" tabindex="0"><div class="inner"><div class="face front"><span class="orb">二</span><b>泡软 · 下料</b><i>翻面看要点</i></div><div class="face back">清水泡软秆条再下料，弯折不断裂。</div></div></div>
+      <div class="flip" tabindex="0"><div class="inner"><div class="face front"><span class="orb">三</span><b>整理 · 晒干</b><i>翻面看要点</i></div><div class="face back">秆料理顺、晾干，编出的三角才端正光亮。</div></div></div>
+    </div>
+    <p class="note rv" style="--i:5">操作要点为通俗化说明，不构成手工教学规范；页面不标注未经核实的尺寸与配比。</p>
+  </div>
+</section>
+
+<!-- ===== 09 染色 ===== -->
+<section class="page light" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">工序深读 · 染色</div>
+    <h2 class="rv" style="--i:1">红、黄、绿的节令色彩</h2>
+    <p class="lead rv" style="--i:2">呈贡菱角以红、黄、绿为主要色彩。麦秆经煮染、晒干后剖开使用，颜色鲜亮，是菱角挂饰节日气氛的来源。</p>
+    <div class="dye-row rv" style="--i:3">
+      <div class="dye"><div class="liquid"><i style="background:#b4452f;--i:0"></i></div><span>红 · 热烈节令</span></div>
+      <div class="dye"><div class="liquid"><i style="background:#e0b658;--i:1"></i></div><span>黄 · 明亮温暖</span></div>
+      <div class="dye"><div class="liquid"><i style="background:#7a9a5a;--i:2"></i></div><span>绿 · 草木生机</span></div>
+    </div>
+    <figure class="card kb rv" style="--i:4"><img src="assets/opt/process-dye.webp" alt="红黄绿草秆煮染与晾晒的工序插画" decoding="async" fetchpriority="low"><figcaption>页面只呈现公开报道确认的红、黄、绿三色，不虚构植物染料配方与配比。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== 10 编织 ===== -->
+<section class="page dark" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">工序深读 · 编织与串联</div>
+    <h2 class="rv" style="--i:1">三角形是最基本的单元</h2>
+    <p class="lead rv" style="--i:2">秆条编成等边三角形，再以线串联，组成小船、金鱼、绣球等各种造型。三角形是菱角最基本的构成单元，也是本系列纹样的骨架来源。</p>
+    <div class="rv" style="--i:3">
+      <svg class="chain" id="chain" viewBox="0 0 320 100" role="img" aria-label="等边三角形单元串联示意"></svg>
+    </div>
+    <div class="btnrow rv" style="--i:4"><button class="btn ghost" id="chainBtn">再编一次</button></div>
+    <figure class="card kb rv" style="--i:5"><img src="assets/opt/process-weave.webp" alt="双手编织等边三角并串联成挂饰的工序分镜插画" decoding="async" fetchpriority="low"><figcaption>编织动效为示意，不追求教学级准确；“等边三角形”造型依据公开报道。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== 11 造型图谱 ===== -->
+<section class="page light" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">传统造型图谱</div>
+    <h2 class="rv" style="--i:1">不只是三角锥体</h2>
+    <p class="lead rv" style="--i:2">菱角可以变成金鱼、莲花灯、绣球，也可以编成瓦猫等造型，挂在门楣窗棂，图平安吉利，也是孩童喜爱的玩具。</p>
+    <div class="hint rv" style="--i:3">轻触画面放大，再点一次还原</div>
+    <div class="zoomable rv" style="--i:4" id="shapeBox">
+      <img src="assets/opt/shapes.webp" alt="金鱼、莲花灯、绣球、瓦猫、麒麟送子、小船等草编造型图谱" decoding="async" fetchpriority="low">
+      <span class="zlabel">造型图谱 · 点击放大</span>
+    </div>
+    <p class="note rv" style="--i:5">造型清单来自公开报道与非遗介绍；新增造型若用于商业文创，需另行核实其文化寓意与使用边界。</p>
+  </div>
+</section>
+
+<!-- ===== 12 民俗 ===== -->
+<section class="page dark" data-ch="识菱角">
+  <div class="wrap">
+    <div class="p-tag rv">色彩与民俗寓意</div>
+    <h2 class="rv" style="--i:1">端午节前后的门楣风物</h2>
+    <p class="lead rv" style="--i:2">菱角多在端午节前后编制，与悬于门首的菖蒲、艾蒿、五色丝线、香囊香包同属节令民俗。“挂五彩”有为孩子辟邪扫秽的用意，如今菱角已从民俗品发展为工艺品。</p>
+    <figure class="card kb rv" style="--i:3"><img src="assets/opt/folk.webp" alt="门楣上成串菱角与菖蒲艾蒿五色丝线香囊并列的插画" decoding="async" fetchpriority="low"><figcaption>民俗表述依据公开报道；页面保持介绍性语气，不渲染迷信，不把民俗寓意写成绝对承诺。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== 13 彝绣谱系 ===== -->
+<section class="page dark" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">第三章 · 读绣纹</div>
+    <h2 class="rv" style="--i:1">把天地与图腾缝进衣裳</h2>
+    <p class="lead rv" style="--i:2">彝族刺绣是彝族服饰与民间艺术的重要组成，纹样取材日月星辰、云霞雷火、山水花木、飞禽走兽；配色崇黑喜红，以红、黄、黑为主，搭配白、绿、蓝等色。</p>
+    <div class="yi-frame rv" style="--i:3">
+      <img src="assets/opt/yi-patterns.webp" alt="彝绣传统纹样谱系方阵：天象火纹、花草、动物图腾" decoding="async" fetchpriority="low">
+    </div>
+    <p class="note rv" style="--i:4">传统绣样原貌展示，与第四章的现代团花重构区分；不同支系、地区纹样各有差异。</p>
+  </div>
+</section>
+
+<!-- ===== 14 天象与火 ===== -->
+<section class="page light" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">纹样谱系 · 天象与火</div>
+    <h2 class="rv" style="--i:1">太阳、星月与火焰</h2>
+    <p class="lead rv" style="--i:2">彝绣把天空与火缝在衣裳上：太阳、星月、云霞、火焰各有轮廓，火的纹样与彝族敬火的习俗相关，线条舒展、富有动感。</p>
+    <div class="hint rv" style="--i:3">轻触火焰纹样，让它转一圈</div>
+    <div class="motif-stage tap-spin rv rv-s" style="--i:4" id="fireStage">
+      <span class="halo"></span><span class="halo2"></span>
+      <img class="main" src="assets/layers/motif-fire.webp" alt="火焰、星月与卷草组合母题" decoding="async" fetchpriority="low">
+    </div>
+    <p class="note rv" style="--i:5">母题寓意依据公开民族文化资料；变形与夸张是彝绣常见手法，纹样不等同写实图案。</p>
+  </div>
+</section>
+
+<!-- ===== 15 花草 ===== -->
+<section class="page light" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">纹样谱系 · 花草</div>
+    <h2 class="rv" style="--i:1">马樱花与山野花果</h2>
+    <p class="lead rv" style="--i:2">马樱花在彝族文化中有特殊位置，相关传说与族群繁衍记忆相连；山茶、八角花、石榴、蝴蝶等纹样，则把山野花果与春日生机留在绣片上。</p>
+    <div class="motif-stage rv rv-s" style="--i:3" id="flowerStage">
+      <span class="halo"></span>
+      <img class="main sway" src="assets/layers/motif-flower.webp" alt="马樱花母题" decoding="async" fetchpriority="low">
+      <div class="petals"><img src="assets/layers/motif-flower.webp" alt="" style="--i:0" decoding="async" fetchpriority="low"><img src="assets/layers/motif-butterfly.webp" alt="" style="--i:1" decoding="async" fetchpriority="low"><img src="assets/layers/motif-flower.webp" alt="" style="--i:2" decoding="async" fetchpriority="low"><img src="assets/layers/motif-butterfly.webp" alt="" style="--i:3" decoding="async" fetchpriority="low"></div>
+    </div>
+    <p class="note rv" style="--i:4">马樱花传说属于民族民间文学，页面用“相关传说”表述，不把传说当作史实陈述。</p>
+  </div>
+</section>
+
+<!-- ===== 16 动物图腾 ===== -->
+<section class="page dark" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">纹样谱系 · 动物图腾</div>
+    <h2 class="rv" style="--i:1">虎、羊角、锦鸡与鱼蛙</h2>
+    <p class="lead rv" style="--i:2">虎是彝族图腾文化中的重要符号，相关虎头纹样有祛恶避邪、护佑子孙的寓意；羊角、锦鸡、鱼蛙等纹样则来自山林与水田的生活观察。</p>
+    <div class="animal-row rv" style="--i:3">
+      <button class="animal on" data-name="虎头纹" data-cap="彝族图腾文化中的重要符号，公开资料中有祛恶避邪、护佑子孙的寓意。" aria-label="虎头纹"><img class="floaty" src="assets/layers/motif-tiger.webp" alt="虎头纹母题" decoding="async" fetchpriority="low"><span>虎头纹</span></button>
+      <button class="animal" data-name="羊角纹" data-cap="取自牛羊的卷角，常以对称曲线装饰在衣襟与围腰上。" aria-label="羊角纹"><img class="floaty2" src="assets/layers/motif-horn.webp" alt="羊角纹母题" decoding="async" fetchpriority="low"><span>羊角纹</span></button>
+      <button class="animal" data-name="鱼莲纹" data-cap="与水田生活相连，也常与莲花组合，寄托富足、和美的心愿。" aria-label="鱼莲纹"><img class="floaty3" src="assets/layers/motif-fish.webp" alt="鱼莲组合母题" decoding="async" fetchpriority="low"><span>鱼莲纹</span></button>
+    </div>
+    <div class="caption-box rv" style="--i:4" id="animalCap"><b>虎头纹</b>　彝族图腾文化中的重要符号，公开资料中有祛恶避邪、护佑子孙的寓意。</div>
+    <p class="note rv" style="--i:5">寓意表述依据公开研究资料；不同支系解释可能不同，页面以公开、通行的解释为限。</p>
+  </div>
+</section>
+
+<!-- ===== 17 针法 ===== -->
+<section class="page light" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">针法图鉴</div>
+    <h2 class="rv" style="--i:1">针脚走向，翻译成线条与色块</h2>
+    <p class="lead rv" style="--i:2">平绣平整、挑花数格、锁绣勾边、盘花立体、贴花拼块、打籽颗粒饱满。H5 把针脚的疏密与走向翻译成插画里的线条和色块。</p>
+    <svg class="stitch-line rv" style="--i:3" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 H316"/></svg>
+    <div class="stitch-row rv" style="--i:4">
+      <button class="st on" data-name="平绣" data-desc="针脚平行排列、平整细腻，像一片安静的水面。"><img src="assets/layers/stitch-1.webp" alt="平绣针脚" decoding="async" fetchpriority="low"><span>平绣</span></button>
+      <button class="st" data-name="挑花" data-desc="数格挑线、十字成行，秩序感最强的一类针脚。"><img src="assets/layers/stitch-2.webp" alt="挑花针脚" decoding="async" fetchpriority="low"><span>挑花</span></button>
+      <button class="st" data-name="锁绣" data-desc="线圈相扣、立体勾边，常用来勾勒纹样轮廓。"><img src="assets/layers/stitch-3.webp" alt="锁绣针脚" decoding="async" fetchpriority="low"><span>锁绣</span></button>
+      <button class="st" data-name="盘花" data-desc="以线盘绕成形，纹路卷曲回环、富有流动感。"><img src="assets/layers/stitch-4.webp" alt="盘花针脚" decoding="async" fetchpriority="low"><span>盘花</span></button>
+      <button class="st" data-name="贴花" data-desc="剪布拼块、缝缀于底布，色块明快、边界清楚。"><img src="assets/layers/stitch-5.webp" alt="贴花针脚" decoding="async" fetchpriority="low"><span>贴花</span></button>
+      <button class="st" data-name="打籽" data-desc="绕线打结成一粒粒小籽，颗粒饱满、肌理感强。"><img src="assets/layers/stitch-6.webp" alt="打籽针脚" decoding="async" fetchpriority="low"><span>打籽</span></button>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="stCap"><b>平绣</b>　针脚平行排列、平整细腻，像一片安静的水面。</div>
+    <p class="note rv" style="--i:6">针法名称据公开资料整理；进入答辩或出版材料前，建议对照实地调研或传承人示范再核对名称与图示。</p>
+  </div>
+</section>
+
+<!-- ===== 18 色彩 ===== -->
+<section class="page dark" data-ch="读绣纹">
+  <div class="wrap">
+    <div class="p-tag rv">色彩卡片</div>
+    <h2 class="rv" style="--i:1">纹样里的色彩象征</h2>
+    <p class="lead rv" style="--i:2">黑象征大地与成熟庄重，红象征火焰与热情，黄象征善良与友谊，白代表纯洁，绿关联山川草木，蓝关联天空。点一点，看每一种颜色的心意。</p>
+    <div class="col-grid rv" style="--i:3">
+      <button class="col on" data-name="黑" data-mean="大地与成熟庄重" data-color="#2b241d"><i style="background:#2b241d"></i>黑</button>
+      <button class="col" data-name="红" data-mean="火焰与热情" data-color="#a3312b"><i style="background:#a3312b"></i>红</button>
+      <button class="col" data-name="黄" data-mean="善良与友谊" data-color="#d9a441"><i style="background:#d9a441"></i>黄</button>
+      <button class="col" data-name="白" data-mean="纯洁" data-color="#f3ead9"><i style="background:#f3ead9"></i>白</button>
+      <button class="col" data-name="绿" data-mean="山川草木" data-color="#5f7d55"><i style="background:#5f7d55"></i>绿</button>
+      <button class="col" data-name="蓝" data-mean="天空" data-color="#35717a"><i style="background:#35717a"></i>蓝</button>
+    </div>
+    <div class="col-big rv" style="--i:4">
+      <span class="dot" id="colDot" style="background:#2b241d"></span>
+      <div><h4 id="colName">黑 · 大地与成熟庄重</h4><p id="colMean">色彩不是装饰习惯，而是彝家人看待世界的方式。不同地区解释存在差异，页面不把某一解释绝对化。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 19 融合方法（分图层舞台） ===== -->
+<section class="page light" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">第四章 · 见融合</div>
+    <h2 class="rv" style="--i:1">提取骨架 · 借用母题 · 重组团花</h2>
+    <p class="lead rv" style="--i:2">系列纹样以菱角三角形为骨架单元，以彝绣常见母题为图案来源，经过对称重组、配色调和与边饰延展，长成新纹样。</p>
+    <div class="steps rv" style="--i:3" id="methodSteps">
+      <button class="step" data-cap="从菱角串联结构里提取等边三角形，作为纹样的底层秩序。">① 提取骨架</button>
+      <button class="step" data-cap="从彝绣谱系里借用马樱花、火焰、虎头等母题，保留其轮廓特征。">② 借用母题</button>
+      <button class="step" data-cap="以中心对称、环形重复重组团花，让骨架托住母题。">③ 重组团花</button>
+      <button class="step" data-cap="以彝绣黑红黄压基调，草编黄绿提亮，白与蓝作呼吸。">④ 注入色彩</button>
+      <button class="step" data-cap="把单元延展为二方连续边饰与四方连续面料，落到器物上。">⑤ 落地边饰</button>
+    </div>
+    <div class="layer-toggles rv" style="--i:4">
+      <button class="lt on" data-layer="layerSk"><i></i>骨架层</button>
+      <button class="lt on" data-layer="layerRing"><i></i>团花外环</button>
+      <button class="lt on" data-layer="layerCore"><i></i>花心母题</button>
+    </div>
+    <div class="stage paper rv rv-s" style="--i:5">
+      <img class="layer spin-mid" id="layerSk" src="assets/opt/skeleton-tri.webp" alt="骨架层" style="opacity:.55" decoding="async" fetchpriority="low">
+      <img class="layer spin-rev" id="layerRing" src="assets/layers/rosette-1-ring.webp" alt="团花外环层" decoding="async" fetchpriority="high">
+      <img class="layer spin-mid" id="layerCore" src="assets/layers/rosette-1-core.webp" alt="花心母题层" decoding="async" fetchpriority="high">
+    </div>
+    <div class="caption-box rv" style="--i:6" id="methodCap"><b>① 提取骨架</b>　从菱角串联结构里提取等边三角形，作为纹样的底层秩序。</div>
+    <p class="note rv" style="--i:7">每一层都是透明底素材，独立旋转；拆开看是骨架、母题与花心，合起来是一枚完整纹样。毕设档案中应留存每步的实物来源。</p>
+  </div>
+</section>
+
+<!-- ===== 20 系列总览 ===== -->
+<section class="page dark" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">融合纹样系列</div>
+    <h2 class="rv" style="--i:1">六款提案纹样</h2>
+    <p class="lead rv" style="--i:2">六款纹样分别朝向不同的结合重点：有的突出三角骨架秩序，有的放大绣纹母题，有的让麦秆色与绣线色在同一画面里和解。</p>
+    <div class="series-frame rv rv-s" style="--i:3">
+      <img src="assets/opt/overview.webp" alt="六款融合纹样系列总览，两行三列方形团花" decoding="async" fetchpriority="low">
+      <span class="shimmer"></span>
+    </div>
+    <div class="hint rv" style="--i:4">轻触任意小图，拆开看它的分层</div>
+    <div class="ser-thumbs rv" style="--i:5">
+      <button class="ser-thumb" data-k="0" aria-label="菱花朝日"><img src="assets/layers/poster-1.webp" alt="菱花朝日纹样" decoding="async" fetchpriority="low"></button>
+      <button class="ser-thumb" data-k="1" aria-label="麦浪虎纹"><img src="assets/layers/poster-2.webp" alt="麦浪虎纹纹样" decoding="async" fetchpriority="low"></button>
+      <button class="ser-thumb" data-k="2" aria-label="索玛蝶影"><img src="assets/layers/poster-3.webp" alt="索玛蝶影纹样" decoding="async" fetchpriority="low"></button>
+      <button class="ser-thumb" data-k="3" aria-label="火焰星辰"><img src="assets/layers/poster-4.webp" alt="火焰星辰纹样" decoding="async" fetchpriority="low"></button>
+      <button class="ser-thumb" data-k="4" aria-label="羊角迎春"><img src="assets/layers/poster-5.webp" alt="羊角迎春纹样" decoding="async" fetchpriority="low"></button>
+      <button class="ser-thumb" data-k="5" aria-label="鱼戏菱波"><img src="assets/layers/poster-6.webp" alt="鱼戏菱波纹样" decoding="async" fetchpriority="low"></button>
+    </div>
+    <p class="note rv" style="--i:6">纹样名称为提案占位，最终以毕设定稿命名为准；所有纹样保留原创过程记录以备答辩问询。</p>
+  </div>
+</section>
+
+<!-- ===== 21 骨架细节 ===== -->
+<section class="page light" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">细节特写 · 骨架</div>
+    <h2 class="rv" style="--i:1">纹样底层的秩序</h2>
+    <p class="lead rv" style="--i:2">三角形从中心向外重复、旋转，和菱角串联的结构呼应；骨架决定纹样的秩序，也让它适合做成挂饰、边框与连续图案。</p>
+    <div class="opts rv" style="--i:3"><button class="opt" id="roseToggle">叠加团花看一眼</button></div>
+    <div class="row3 rv" style="--i:4">
+      <div class="sk-card" id="skTri"><img class="spin-mid" src="assets/opt/skeleton-tri.webp" alt="三角串联骨架线稿" decoding="async" fetchpriority="low"><img class="over" src="assets/layers/rosette-1-ring.webp" alt="" decoding="async" fetchpriority="high"><img class="over" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high"><span>三角串联</span></div>
+      <div class="sk-card"><img class="spin-rev" src="assets/opt/skeleton-diamond.webp" alt="菱形网格骨架线稿" decoding="async" fetchpriority="low"><span>菱形网格</span></div>
+      <div class="sk-card"><img class="spin-slow" src="assets/opt/skeleton-radial.webp" alt="团花放射骨架线稿" decoding="async" fetchpriority="low"><span>团花放射</span></div>
+    </div>
+    <p class="note rv" style="--i:5">辅助线图层在最终展示模式可隐藏；生成设计推导图时建议保留线稿版本。</p>
+  </div>
+</section>
+
+<!-- ===== 22 质感对照（滑块） ===== -->
+<section class="page dark" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">细节特写 · 从骨架到成纹</div>
+    <h2 class="rv" style="--i:1">拖一拖，看骨架怎样长成一团花</h2>
+    <p class="lead rv" style="--i:2">绣片上针脚的疏密、锁边轮廓、贴布块面，在插画里变成有方向的线条、明确色块和颗粒感。近看是纹样，远看仍是一团花。</p>
+    <div class="cmp rv rv-s" style="--i:3" id="cmpStage">
+      <img class="layer" src="assets/opt/skeleton-tri.webp" alt="三角串联骨架线稿" decoding="async" fetchpriority="low">
+      <img class="layer top" src="assets/layers/rosette-1-ring.webp" alt="成纹外环" decoding="async" fetchpriority="high">
+      <img class="layer top" src="assets/layers/rosette-1-core.webp" alt="成纹花心" decoding="async" fetchpriority="high">
+      <span class="divider"></span><span class="knob">⇄</span>
+      <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="拖动对比骨架与成纹">
+    </div>
+    <div class="cmp-labels rv" style="--i:4"><span>← 骨架线稿</span><span>成纹效果 →</span></div>
+    <p class="note rv" style="--i:5">如使用真实绣片或草编实物照片，须确认拍摄与使用权；无授权时用插画示意替代，并在来源页标注为艺术再现。</p>
+  </div>
+</section>
+
+<!-- ===== 23 色彩系统 ===== -->
+<section class="page light" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">色彩系统</div>
+    <h2 class="rv" style="--i:1">两套色彩，不相加堆砌</h2>
+    <p class="lead rv" style="--i:2">以彝绣黑、红、黄压住基调，引入草编黄绿提亮，白与蓝作呼吸。点选不同的配色倾向，看同一枚纹样的气质变化。</p>
+    <div class="opts rv" style="--i:3" id="csOpts">
+      <button class="opt on" data-tint="rgba(158,47,42,.18)" data-name="彝绣基调">彝绣基调</button>
+      <button class="opt" data-tint="rgba(198,154,78,.24)" data-name="草编提亮">草编提亮</button>
+      <button class="opt" data-tint="rgba(53,113,122,.20)" data-name="冷色呼吸">冷色呼吸</button>
+    </div>
+    <div class="stage paper rv rv-s" style="--i:4" id="csStage">
+      <img class="layer spin-slow" src="assets/layers/rosette-1-ring.webp" alt="团花外环" decoding="async" fetchpriority="high">
+      <img class="layer spin-rev" src="assets/layers/rosette-1-core.webp" alt="团花花心" decoding="async" fetchpriority="high">
+      <div class="tint" id="csTint" style="--tint:rgba(158,47,42,.18)"></div>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="csCap"><b>彝绣基调</b>　以黑、红、黄压住画面，气质热烈而稳重。</div>
+    <div class="bars rv" style="--i:6">
+      <div class="bar"><span>主色 黑红黄</span><span class="track"><i style="--w:46%;background:#262019;--i:0"></i><i style="--w:30%;background:#9e2f2a;--i:1"></i><i style="--w:24%;background:#c69a4e;--i:2"></i></span></div>
+      <div class="bar"><span>辅助 草编黄绿</span><span class="track"><i style="--w:55%;background:#7a9a5a;--i:3"></i><i style="--w:45%;background:#b6c46a;--i:4"></i></span></div>
+      <div class="bar"><span>点缀 白与蓝</span><span class="track"><i style="--w:58%;background:#ece3d4;--i:5"></i><i style="--w:42%;background:#7fa8c9;--i:6"></i></span></div>
+    </div>
+    <p class="note rv" style="--i:7">色值为设计提案值，落地印刷或屏幕呈现前需做色彩校准；传统织物色彩与数字色存在差异。</p>
+  </div>
+</section>
+
+<!-- ===== 24 边饰 ===== -->
+<section class="page dark" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">边饰与连续纹样</div>
+    <h2 class="rv" style="--i:1">纹样如何走到边缘</h2>
+    <p class="lead rv" style="--i:2">团花之外，纹样还要能走到边缘：上下边饰重复循环，四角纹样适合镜框与挂饰边框，条带纹样可用于包装、书签与布带。</p>
+    <div class="hint rv" style="--i:3">轻触边饰，暂停或继续滚动</div>
+    <div class="rv" style="--i:4;cursor:pointer" id="borderStage" role="button" tabindex="0" aria-label="轻触暂停或继续边饰滚动">
+      <div class="marquee" id="mq1"><div class="track"><img src="assets/layers/border-flower-loop.webp" alt="花草卷草二方连续边饰" decoding="async" fetchpriority="low"><img src="assets/layers/border-flower-loop.webp" alt="" decoding="async" fetchpriority="low"></div></div>
+      <div class="marquee rev" id="mq2"><div class="track"><img src="assets/layers/border-fish-loop.webp" alt="鱼莲水波二方连续边饰" decoding="async" fetchpriority="low"><img src="assets/layers/border-fish-loop.webp" alt="" decoding="async" fetchpriority="low"></div></div>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="borderCap"><b>滚动中</b>　上条为花草卷草，下条为鱼莲水波，循环单元首尾相接。</div>
+    <div class="stage rv rv-s" style="--i:6;width:min(64vw,250px);opacity:.9">
+      <img class="layer spin-slow" src="assets/opt/repeat-allover.webp" alt="四方连续面料纹样" decoding="async" fetchpriority="low">
+    </div>
+    <div class="legend rv" style="--i:7"><span>四方连续 · 面料与包装</span></div>
+  </div>
+</section>
+
+<!-- ===== 25 信息可视化 ===== -->
+<section class="page light" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">纹样信息可视化</div>
+    <h2 class="rv" style="--i:1">把设计依据摆到明面上</h2>
+    <p class="lead rv" style="--i:2">每款纹样都可以被拆开讲清。点一点纹样周围的光点，看它的来历。</p>
+    <div class="hs-wrap rv rv-s" style="--i:3">
+      <div class="stage"><div class="glow"></div>
+        <img class="layer spin-slow" src="assets/layers/rosette-1-ring.webp" alt="" decoding="async" fetchpriority="high">
+        <img class="layer spin-rev" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <button class="hs on" style="left:47%;top:1%" data-title="骨架来源" data-text="菱角等边三角形串联结构；三角单元从中心向外重复、旋转，托住整枚团花。" aria-label="骨架来源">1</button>
+      <button class="hs" style="left:90%;top:34%" data-title="母题来源" data-text="彝绣天象、花草、动物图腾谱系；本款以马樱花为主母题，花叶对称围合。" aria-label="母题来源">2</button>
+      <button class="hs" style="left:78%;top:88%" data-title="色彩构成" data-text="彝绣黑红黄为基，草编黄绿提亮，白与蓝作呼吸；色值为提案值，落地前需校准。" aria-label="色彩构成">3</button>
+      <button class="hs" style="left:14%;top:88%" data-title="民俗寓意" data-text="护佑、生机、团圆等公开通行解释；不同支系与地区说法不同，页面不作绝对化承诺。" aria-label="民俗寓意">4</button>
+      <button class="hs" style="left:2%;top:34%" data-title="应用方向" data-text="挂饰、文具、布袋、数字壁纸与明信片；样机为提案示意，不代表已量产或已授权。" aria-label="应用方向">5</button>
+    </div>
+    <div class="info-panel rv" style="--i:4"><h4 id="infoTitle">骨架来源</h4><p id="infoText">菱角等边三角形串联结构；三角单元从中心向外重复、旋转，托住整枚团花。</p></div>
+  </div>
+</section>
+
+<!-- ===== 26 母题元素库 ===== -->
+<section class="page dark" data-ch="见融合">
+  <div class="wrap">
+    <div class="p-tag rv">母题元素库</div>
+    <h2 class="rv" style="--i:1">纹样部件，都有来历</h2>
+    <p class="lead rv" style="--i:2">火焰来自天象记忆，马樱花来自山野与族群传说，虎头来自护佑图腾。元素库既是系列纹样的底本，也是共创环节可选母题的来源。</p>
+    <div class="hint rv" style="--i:3">轻触任意母题</div>
+    <div class="lib-grid rv" style="--i:4">
+      <button class="lib on" data-name="虎头纹 · 护佑" data-cap="彝族图腾文化中的重要符号，公开资料中有祛恶避邪、护佑子孙的寓意。"><img class="floaty" src="assets/layers/motif-tiger.webp" alt="虎头纹" decoding="async" fetchpriority="low"><span>虎头纹</span></button>
+      <button class="lib" data-name="马樱花 · 山野记忆" data-cap="在彝族文化中有特殊位置，相关传说与族群繁衍记忆相连。"><img class="floaty2" src="assets/layers/motif-flower.webp" alt="马樱花" decoding="async" fetchpriority="low"><span>马樱花</span></button>
+      <button class="lib" data-name="火焰星月 · 天象与敬火" data-cap="火的纹样与彝族敬火的习俗相关，线条舒展、富有动感。"><img class="floaty3" src="assets/layers/motif-fire.webp" alt="火焰星月" decoding="async" fetchpriority="low"><span>火焰星月</span></button>
+      <button class="lib" data-name="蝴蝶 · 春日生机" data-cap="常与花草相伴，把山野春天的生机留在绣片上。"><img class="floaty3" src="assets/layers/motif-butterfly.webp" alt="蝴蝶" decoding="async" fetchpriority="low"><span>蝴蝶</span></button>
+      <button class="lib" data-name="羊角 · 山林生活" data-cap="取自牛羊的卷角，以对称曲线装饰衣襟与围腰。"><img class="floaty2" src="assets/layers/motif-horn.webp" alt="羊角" decoding="async" fetchpriority="low"><span>羊角</span></button>
+      <button class="lib" data-name="鱼莲 · 水田丰足" data-cap="鱼与水田生活相连，与莲花组合，寄托富足、和美的心愿。"><img class="floaty" src="assets/layers/motif-fish.webp" alt="鱼莲" decoding="async" fetchpriority="low"><span>鱼莲</span></button>
+    </div>
+    <div class="caption-box rv" style="--i:5" id="libCap"><b>虎头纹 · 护佑</b>　彝族图腾文化中的重要符号，公开资料中有祛恶避邪、护佑子孙的寓意。</div>
+    <p class="note rv" style="--i:6">母题名称、寓意沿用审慎表述；元素库内容需经指导教师或熟悉相关文化的人士复核后上线。</p>
+  </div>
+</section>
+
+<!-- ===== 27 共创 1 选骨架 ===== -->
+<section class="page light" data-ch="共创作">
+  <div class="wrap">
+    <div class="step-badge rv">第五章 · 共创作　01 / 03</div>
+    <h2 class="rv" style="--i:1">先选一枚骨架</h2>
+    <p class="lead rv" style="--i:2">骨架决定你的纹样是菱角式的三角秩序，还是更接近织锦的格纹与放射。</p>
+    <div class="opt-thumbs rv" style="--i:3">
+      <button class="opt-thumb on" data-role="skopt" data-k="0"><img src="assets/opt/skeleton-tri.webp" alt="三角串联骨架" decoding="async" fetchpriority="low"><span>三角串联</span></button>
+      <button class="opt-thumb" data-role="skopt" data-k="1"><img src="assets/opt/skeleton-diamond.webp" alt="菱形网格骨架" decoding="async" fetchpriority="low"><span>菱形网格</span></button>
+      <button class="opt-thumb" data-role="skopt" data-k="2"><img src="assets/opt/skeleton-radial.webp" alt="团花放射骨架" decoding="async" fetchpriority="low"><span>团花放射</span></button>
+    </div>
+    <div class="stage paper rv rv-s" style="--i:4" id="stageSk">
+      <div class="glow"></div>
+      <img class="layer sk on spin-mid" data-role="skimg" data-k="0" src="assets/opt/skeleton-tri.webp" alt="三角串联骨架" decoding="async" fetchpriority="low">
+      <img class="layer sk spin-rev" data-role="skimg" data-k="1" src="assets/opt/skeleton-diamond.webp" alt="菱形网格骨架" decoding="async" fetchpriority="low">
+      <img class="layer sk spin-slow" data-role="skimg" data-k="2" src="assets/opt/skeleton-radial.webp" alt="团花放射骨架" decoding="async" fetchpriority="low">
+    </div>
+    <div class="btnrow rv" style="--i:5"><button class="btn" data-go="27">下一步 · 选母题 →</button></div>
+    <p class="note rv" style="--i:6">生成器为前端规则组合（骨架库、母题库、配色库），不承诺 AI 生成的唯一性；纹样库内容需经审核。</p>
+  </div>
+</section>
+
+<!-- ===== 28 共创 2 选母题 ===== -->
+<section class="page dark" data-ch="共创作">
+  <div class="wrap">
+    <div class="step-badge rv">第五章 · 共创作　02 / 03</div>
+    <h2 class="rv" style="--i:1">再选一枚母题</h2>
+    <p class="lead rv" style="--i:2">母题是纹样的主角：花朵带来生机，虎纹带来护佑的寓意，火焰与星纹来自天象记忆。点选一种，看它落在团花里。</p>
+    <div class="stage rv rv-s" style="--i:3" id="stageMt">
+      <div class="glow"></div>
+      <div class="rset on" data-role="roimg" data-k="0"><img class="ring spin-rev" src="assets/layers/rosette-1-ring.webp" alt="" decoding="async" fetchpriority="high"><img class="core spin-mid" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="rset" data-role="roimg" data-k="1"><img class="ring spin-rev" src="assets/layers/rosette-2-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-2-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="2"><img class="ring spin-rev" src="assets/layers/rosette-3-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-3-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="3"><img class="ring spin-rev" src="assets/layers/rosette-4-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-4-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="4"><img class="ring spin-rev" src="assets/layers/rosette-5-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-5-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="5"><img class="ring spin-rev" src="assets/layers/rosette-6-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-6-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+    </div>
+    <div class="opt-thumbs rv" style="--i:4">
+      <button class="opt-thumb on" data-role="roopt" data-k="0"><img src="assets/layers/poster-1.webp" alt="马樱花" decoding="async" fetchpriority="low"><span>马樱花</span></button>
+      <button class="opt-thumb" data-role="roopt" data-k="1"><img src="assets/layers/poster-2.webp" alt="抽象虎面" decoding="async" fetchpriority="low"><span>抽象虎面</span></button>
+      <button class="opt-thumb" data-role="roopt" data-k="2"><img src="assets/layers/poster-3.webp" alt="蝶花" decoding="async" fetchpriority="low"><span>蝶花</span></button>
+      <button class="opt-thumb" data-role="roopt" data-k="3"><img src="assets/layers/poster-4.webp" alt="火焰星辰" decoding="async" fetchpriority="low"><span>火焰星辰</span></button>
+      <button class="opt-thumb" data-role="roopt" data-k="4"><img src="assets/layers/poster-5.webp" alt="羊角卷草" decoding="async" fetchpriority="low"><span>羊角卷草</span></button>
+      <button class="opt-thumb" data-role="roopt" data-k="5"><img src="assets/layers/poster-6.webp" alt="鱼莲" decoding="async" fetchpriority="low"><span>鱼莲</span></button>
+    </div>
+    <div class="btnrow rv" style="--i:5"><button class="btn ghost" data-go="26">← 上一步</button><button class="btn gold" data-go="28">下一步 · 配色 →</button></div>
+    <p class="note rv" style="--i:6">母题寓意沿用审慎表述；生成结果文案不新增未经核实的吉祥说法。</p>
+  </div>
+</section>
+
+<!-- ===== 29 共创 3 配色与生成 ===== -->
+<section class="page light" data-ch="共创作">
+  <div class="wrap">
+    <div class="step-badge rv">第五章 · 共创作　03 / 03</div>
+    <h2 class="rv" style="--i:1">配一套颜色，纹样长出来</h2>
+    <p class="lead rv" style="--i:2">骨架、母题与配色合在一起，专属纹样就长出来了——它来自两种手艺的语言，落在你选的组合里。</p>
+    <div class="stage paper rv rv-s fade-sk" style="--i:3" id="stageFinal">
+      <div class="glow"></div>
+      <img class="layer sk on spin-mid" data-role="skimg" data-k="0" src="assets/opt/skeleton-tri.webp" alt="骨架层" decoding="async" fetchpriority="low">
+      <img class="layer sk spin-rev" data-role="skimg" data-k="1" src="assets/opt/skeleton-diamond.webp" alt="骨架层" decoding="async" fetchpriority="low">
+      <img class="layer sk spin-slow" data-role="skimg" data-k="2" src="assets/opt/skeleton-radial.webp" alt="骨架层" decoding="async" fetchpriority="low">
+      <div class="rset on" data-role="roimg" data-k="0"><img class="ring spin-rev" src="assets/layers/rosette-1-ring.webp" alt="" decoding="async" fetchpriority="high"><img class="core spin-mid" src="assets/layers/rosette-1-core.webp" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="rset" data-role="roimg" data-k="1"><img class="ring spin-rev" src="assets/layers/rosette-2-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-2-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="2"><img class="ring spin-rev" src="assets/layers/rosette-3-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-3-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="3"><img class="ring spin-rev" src="assets/layers/rosette-4-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-4-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="4"><img class="ring spin-rev" src="assets/layers/rosette-5-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-5-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="rset" data-role="roimg" data-k="5"><img class="ring spin-rev" src="assets/layers/rosette-6-ring.webp" alt="" decoding="async" fetchpriority="low"><img class="core spin-mid" src="assets/layers/rosette-6-core.webp" alt="" decoding="async" fetchpriority="low"></div>
+      <div class="tint" id="pvTint" style="--tint:rgba(158,47,42,.18)"></div>
+    </div>
+    <div class="opts rv" style="--i:4">
+      <button class="opt on" data-role="clopt" data-k="0">彝绣基调</button>
+      <button class="opt" data-role="clopt" data-k="1">草编提亮</button>
+      <button class="opt" data-role="clopt" data-k="2">冷色呼吸</button>
+    </div>
+    <div class="sign-card rv" style="--i:5"><h4 id="signName">马樱花 · 三角串联 · 彝绣基调</h4><p id="signText">骨架来自草编三角串联结构，母题取自彝绣马樱花，配色为彝绣基调。寓意签为规则组合的提案文案，不构成未经核实的吉祥承诺。</p></div>
+    <div class="btnrow rv" style="--i:6"><button class="btn" id="saveBtn">保存纹样卡片</button><button class="btn ghost" id="randBtn">随机一枚</button></div>
+    <p class="note rv" style="--i:7">生成结果为前端规则组合的提案演示；样机与卡片仅作设计展示。</p>
+  </div>
+</section>
+
+<!-- ===== 30 样机 ===== -->
+<section class="page dark" data-ch="共创作">
+  <div class="wrap">
+    <div class="p-tag rv">纹样落地预览</div>
+    <h2 class="rv" style="--i:1">纹样走进日常的方式</h2>
+    <p class="lead rv" style="--i:2">看看纹样挂成一串菱角、印在书签与布袋、铺上布面时是什么样子。预览帮助想象纹样走进日常的方式。</p>
+    <figure class="card kb rv" style="--i:3"><img src="assets/opt/mockup.webp" alt="菱角挂饰、丝巾、书签、帆布袋纹样样机平铺示意" decoding="async" fetchpriority="low"><figcaption>样机为效果示意，不代表已量产或已授权生产；对接真实文创需另行评估材料、工艺与版权。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== 31 文创实物展示 ===== -->
+<section class="page dark" data-ch="致传承">
+  <div class="wrap">
+    <div class="p-tag rv">纹样走进日常 · 文创实物样机</div>
+    <h2 class="rv" style="--i:1">把纹样从屏幕上取下来</h2>
+    <p class="lead rv" style="--i:2">丝巾、口金小钱包、帆布托特包、拉链耳机包、方形抱枕、布面手账本、陶瓷马克杯与中式团扇——八件文创样机，把团花放进织物的褶皱、陶瓷的光和竹柄的风里。轻触任意一件，拆开它的图层看看。</p>
+    <div class="hint rv" style="--i:3">轻触样机 · 分层拆解与切换</div>
+    <div class="pgrid" id="prodGrid">
+      <button class="pcard rv" style="--i:4" data-p="0" aria-label="查看真丝方巾分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-01.webp" alt="真丝方巾 · 菱花朝日 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">真丝方巾</span><span class="psub">菱花朝日</span>
+      </button>
+      <button class="pcard rv" style="--i:5" data-p="1" aria-label="查看复古口金小钱包分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-02.webp" alt="复古口金小钱包 · 麦浪虎纹 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">复古口金小钱包</span><span class="psub">麦浪虎纹</span>
+      </button>
+      <button class="pcard rv" style="--i:6" data-p="2" aria-label="查看帆布托特包分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-03.webp" alt="帆布托特包 · 火焰星辰 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">帆布托特包</span><span class="psub">火焰星辰</span>
+      </button>
+      <button class="pcard rv" style="--i:7" data-p="3" aria-label="查看拉链耳机包分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-04.webp" alt="拉链耳机包 · 鱼戏菱波 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">拉链耳机包</span><span class="psub">鱼戏菱波</span>
+      </button>
+      <button class="pcard rv" style="--i:8" data-p="4" aria-label="查看方形抱枕分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-05.webp" alt="方形抱枕 · 羊角迎春 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">方形抱枕</span><span class="psub">羊角迎春</span>
+      </button>
+      <button class="pcard rv" style="--i:9" data-p="5" aria-label="查看布面手账本分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-06.webp" alt="布面手账本 · 索玛蝶影 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">布面手账本</span><span class="psub">索玛蝶影</span>
+      </button>
+      <button class="pcard rv" style="--i:10" data-p="6" aria-label="查看陶瓷马克杯分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-07.webp" alt="陶瓷马克杯 · 花草卷草 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">陶瓷马克杯</span><span class="psub">花草卷草</span>
+      </button>
+      <button class="pcard rv" style="--i:11" data-p="7" aria-label="查看中式团扇分层样机">
+        <span class="pc-stage"><i class="phalo"></i><img class="pimg" src="assets/layers/cut-08.webp" alt="中式团扇 · 鱼莲团花 透明分层样机" decoding="async" fetchpriority="low"></span>
+        <span class="pname">中式团扇</span><span class="psub">鱼莲团花</span>
+      </button>
+    </div>
+    <p class="note rv" style="--i:12">文创样机为 AI 提案渲染示意，不代表已量产或已授权生产；透明抠图与阴影层是为交互展示制作的分层素材，纹样与产品设定归设计者所有。</p>
+  </div>
+</section>
+
+<!-- ===== 32 海报墙 ===== -->
+<section class="page light" data-ch="致传承">
+  <div class="wrap">
+    <div class="p-tag rv">第六章 · 致传承</div>
+    <h2 class="rv" style="--i:1">主视觉海报墙</h2>
+    <p class="lead rv" style="--i:2">一张海报对应一种结合方向，远看是统一的系列，近看各有母题与配色。轻触任意一张放大。</p>
+    <div class="posters">
+      <button class="poster-btn rv" style="--i:3" data-cap="菱花朝日 · 马樱花母题 × 三角骨架"><img src="assets/layers/poster-1.webp" alt="菱花朝日" decoding="async" fetchpriority="low"><span>菱花朝日</span></button>
+      <button class="poster-btn rv" style="--i:4" data-cap="麦浪虎纹 · 抽象虎面母题 × 方形回纹"><img src="assets/layers/poster-2.webp" alt="麦浪虎纹" decoding="async" fetchpriority="low"><span>麦浪虎纹</span></button>
+      <button class="poster-btn rv" style="--i:5" data-cap="索玛蝶影 · 蝶花母题 × 三角骨架"><img src="assets/layers/poster-3.webp" alt="索玛蝶影" decoding="async" fetchpriority="low"><span>索玛蝶影</span></button>
+      <button class="poster-btn rv" style="--i:6" data-cap="火焰星辰 · 火焰星月母题 × 三角骨架"><img src="assets/layers/poster-4.webp" alt="火焰星辰" decoding="async" fetchpriority="low"><span>火焰星辰</span></button>
+      <button class="poster-btn rv" style="--i:7" data-cap="羊角迎春 · 羊角卷草母题 × 团花骨架"><img src="assets/layers/poster-5.webp" alt="羊角迎春" decoding="async" fetchpriority="low"><span>羊角迎春</span></button>
+      <button class="poster-btn rv" style="--i:8" data-cap="鱼戏菱波 · 鱼莲水波母题 × 团花骨架"><img src="assets/layers/poster-6.webp" alt="鱼戏菱波" decoding="async" fetchpriority="low"><span>鱼戏菱波</span></button>
+    </div>
+    <p class="note rv" style="--i:9">海报日期、署名、英文翻译上线前统一校对；纹样名称为提案占位，以毕设定稿为准。</p>
+  </div>
+</section>
+
+<!-- ===== 33 来源与致谢 ===== -->
+<section class="page dark" data-ch="致传承">
+  <div class="wrap">
+    <div class="p-tag rv">来源 · 致谢 · 分享</div>
+    <h2 class="rv" style="--i:1">讲清来历，再传给更多人</h2>
+    <ul class="src-list rv" style="--i:2">
+      <li>呈贡区人民政府公开报道：草编菱角引入社区培训及区级传承人情况。</li>
+      <li>云南日报、澎湃新闻《菱角尖尖，祝福满满》：流传地、三角造型、红黄绿草编色彩、工序与名录信息、民俗用途。</li>
+      <li>云南省非物质文化遗产保护中心公开资料：草编菱角省级传承人记载与技艺背景。</li>
+      <li>中国非物质文化遗产网：彝族服饰相关项目的纹样取材、配色、图腾寓意与工艺价值。</li>
+      <li>公开民族文化研究资料：彝绣色彩象征、母题分类、针法与构图特征。</li>
+    </ul>
+    <div class="credit rv" style="--i:3">
+      <div class="school">昆明传媒学院 · 毕业设计 H5 交互展示</div>
+      <div class="meta">呈贡菱角草编与彝族刺绣纹样插画设计　|　纹样名称、交互规则与延展品类均为设计提案<br>资料渠道与授权状态以正式上线版本为准；不虚构访谈、不杜撰传承人引言。</div>
+      <div><span class="qr" id="qrBox"><img src="assets/opt/qr.png" alt="扫码打开《麦秆成菱·针线生花》H5" decoding="async" fetchpriority="low"></span><span class="qr-cap">长按识别二维码 · 打开并分享这条 H5</span></div>
+    </div>
+    <div class="btnrow rv" style="--i:4;justify-content:center"><button class="btn gold" id="shareBtn">分享这条 H5</button><button class="btn ghost" data-go="0">回到开头</button></div>
+  </div>
+</section>
+
+</div>
+
+<div class="wm" aria-hidden="true"><i></i><span>茗耀工作室</span></div>
+
+<div id="ringFx" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav class="dots" id="dots" aria-label="页面导航"></nav>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <button class="modal-x" aria-label="关闭">✕</button>
+  <div class="modal-body"></div>
+  <div class="modal-cap"></div>
+</div>
+
+<div class="pmodal" id="prodModal" aria-hidden="true">
+  <div class="pm-box" role="dialog" aria-modal="true" aria-label="文创样机分层展示">
+    <button class="pm-x" id="pmClose" aria-label="关闭">✕</button>
+    <div class="pm-stage" id="pmStage">
+      <div class="pset" data-p="0">
+        <span class="pat"><img src="assets/layers/poster-1.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-01-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-01.webp" alt="真丝方巾样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="1">
+        <span class="pat"><img src="assets/layers/poster-2.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-02-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-02.webp" alt="复古口金小钱包样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="2">
+        <span class="pat"><img src="assets/layers/poster-4.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-03-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-03.webp" alt="帆布托特包样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="3">
+        <span class="pat"><img src="assets/layers/poster-6.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-04-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-04.webp" alt="拉链耳机包样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="4">
+        <span class="pat"><img src="assets/layers/poster-5.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-05-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-05.webp" alt="方形抱枕样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="5">
+        <span class="pat"><img src="assets/layers/poster-3.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-06-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-06.webp" alt="布面手账本样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="6">
+        <span class="pat"><img src="assets/layers/border-flower-loop.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-07-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-07.webp" alt="陶瓷马克杯样机实物层" decoding="async" fetchpriority="low">
+      </div>
+      <div class="pset" data-p="7">
+        <span class="pat"><img src="assets/layers/rosette-6-ring.webp" alt="" decoding="async" fetchpriority="low"><img src="assets/layers/rosette-6-core.webp" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="pring"></span>
+        <img class="pshadow" src="assets/layers/cut-08-shadow.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="pprod" src="assets/layers/cut-08.webp" alt="中式团扇样机实物层" decoding="async" fetchpriority="low">
+      </div>
+    </div>
+    <div class="pm-info">
+      <div class="pm-top"><span class="pm-no" id="pmNo">01 / 08</span><h3 id="pmTitle">真丝方巾 · 菱花朝日</h3></div>
+      <p class="pm-meta" id="pmMeta">材质提案：桑蚕丝斜纹绸 · 90×90cm 手工卷边</p>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-toggles">
+        <button class="lt pm-lt on" data-pl="pat"><i></i>纹样层</button>
+        <button class="lt pm-lt on" data-pl="shadow"><i></i>阴影层</button>
+        <button class="lt pm-lt on" data-pl="prod"><i></i>实物层</button>
+        <button class="lt pm-lt" id="pmSplit"><i></i>分层展开</button>
+      </div>
+      <div class="pm-foot"><button class="pm-btn" id="pmPrev">← 上一件</button><button class="pm-btn gold" id="pmNext">下一件 →</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
+var N=pages.length;
+var deck=document.getElementById("deck");
+var chapterEl=document.getElementById("chapter");
+var pbar=document.getElementById("pbar");
+var dots=document.getElementById("dots");
+var toastEl=document.getElementById("toast");
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var isMobile=/iPhone|Android|iPad|Mobile/i.test(navigator.userAgent);
+
+/* ---------- 导航圆点 ---------- */
+pages.forEach(function(p,i){var b=document.createElement("button");b.setAttribute("aria-label","第"+(i+1)+"页");b.addEventListener("click",function(){goTo(i);});dots.appendChild(b);});
+var dotBtns=Array.prototype.slice.call(dots.children);
+
+/* ---------- 状态机 + RAF 转场（逐页 transform，避免整体位移超长 deck 触发贴图上限） ---------- */
+var mode="idle",cur=0,target=0,from=0,dir=1,prog=0,DURATION=.72,lastT=performance.now();
+var ringFx=document.getElementById("ringFx");
+var root=document.documentElement;
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function damp(x0,x1,lambda,dt){return x1+(x0-x1)*Math.exp(-lambda*dt);}
+function updateMeta(i){chapterEl.textContent=pages[i].dataset.ch||"";dotBtns.forEach(function(d,k){d.classList.toggle("on",k===i);});pbar.style.width=((i+1)/N*100)+"%";}
+
+/* 逐项错峰入场（setTimeout，避免过渡反向中断与双 rAF 抖动） */
+var rvTimers=[];
+function clearRvTimers(){rvTimers.forEach(function(t){clearTimeout(t);});rvTimers=[];}
+function revealRv(page){
+  clearRvTimers();
+  var rvs=Array.prototype.slice.call(page.querySelectorAll(".rv"));
+  rvs.forEach(function(r){r.classList.remove("in");});
+  if(reduced){rvs.forEach(function(r){r.classList.add("in");});return;}
+  void page.offsetWidth;
+  rvs.forEach(function(r,i){
+    rvTimers.push(setTimeout(function(){r.classList.add("in");},70+i*70));
+  });
+}
+var onActivate={};
+function fireActivate(i){if(onActivate[i]){try{onActivate[i]();}catch(e){}}}
+function applyT(t){
+  var e=ease(t);
+  var inc=pages[target],out=pages[from];
+  inc.style.transform="translate3d(0,"+((1-e)*dir*100)+"%,0)";
+  inc.style.opacity=String(Math.min(1,e*1.35));
+  out.style.transform="translate3d(0,"+(-e*dir*100)+"%,0)";
+  out.style.opacity=String(1-e*.6);
+  var wave=Math.sin(Math.PI*Math.min(1,t));
+  ringFx.style.opacity=String(wave*.9);
+  ringFx.style.transform="translate(-50%,-50%) scale("+(1+e*80)+")";
+}
+function finish(){
+  cur=target;mode="idle";prog=0;
+  deck.classList.remove("busy");
+  ringFx.style.opacity="0";
+  pages.forEach(function(p,k){
+    p.style.transform="";p.style.opacity="";p.style.zIndex="";
+    if(k!==cur)p.classList.remove("active","leaving");
+    else p.classList.remove("leaving");
+  });
+  if(location.hash!=="#/"+cur){try{history.replaceState(null,"","#/"+cur);}catch(e){}}
+}
+function goTo(i){
+  if(mode!=="idle")return;
+  var m=document.getElementById("modal");
+  if(m&&m.classList.contains("on"))return;
+  var pm=document.getElementById("prodModal");
+  if(pm&&pm.classList.contains("on"))return;
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  dir=i>cur?1:-1;from=cur;target=i;mode="transitioning";prog=0;wheelAcc=0;
+  var inc=pages[i],out=pages[from];
+  deck.classList.add("busy");
+  inc.classList.add("active");
+  out.classList.add("leaving");
+  inc.style.transform="translate3d(0,"+(dir*100)+"%,0)";
+  inc.style.opacity="0";
+  out.style.transform="translate3d(0,0,0)";
+  out.style.opacity="1";
+  try{inc.scrollTop=0;}catch(e){}
+  updateMeta(i);
+  revealRv(inc);
+  fireActivate(i);
+}
+function animate(now){
+  var dt=Math.min((now-lastT)/1000,.05);lastT=now;
+  if(mode==="transitioning"){
+    prog+=dt/DURATION;
+    if(prog>=1){finish();}else{applyT(prog);}
+  }
+  /* 阻尼视差：只写 .par 元素的 transform（不再每帧改 :root 自定义属性，避免整页样式重算；仅桌面端） */
+  if(!reduced&&!isMobile&&parEls.length){
+    if(Math.abs(cMx-tMx)>.02||Math.abs(cMy-tMy)>.02){
+      cMx=damp(cMx,tMx,6,dt);cMy=damp(cMy,tMy,6,dt);
+      var pT="translate3d("+(cMx*.6).toFixed(2)+"px,"+(cMy*.6).toFixed(2)+"px,0)";
+      for(var pi=0;pi<parEls.length;pi++){parEls[pi].style.transform=pT;}
+    }
+  }
+  drawFx(dt);
+  requestAnimationFrame(animate);
+}
+
+/* ---------- 视差目标值（pointermove 只记值，更新在 RAF 中） ---------- */
+var tMx=0,tMy=0,cMx=0,cMy=0;
+var parEls=Array.prototype.slice.call(document.querySelectorAll(".par"));
+window.addEventListener("pointermove",function(e){
+  if(isMobile||reduced)return;
+  tMx=(e.clientX/window.innerWidth-.5)*20;
+  tMy=(e.clientY/window.innerHeight-.5)*16;
+},{passive:true});
+window.addEventListener("pointerleave",function(){tMx=0;tMy=0;},{passive:true});
+
+/* ---------- 输入：滚轮 / 触摸 / 点击 ---------- */
+var wheelAcc=0;
+function atEdge(dir){var p=pages[cur];if(dir>0)return p.scrollTop+p.clientHeight>=p.scrollHeight-24;return p.scrollTop<=24;}
+window.addEventListener("wheel",function(e){
+  if(mode!=="idle"||isMobile)return;
+  var dy=e.deltaY;if(e.deltaMode===1)dy*=18;
+  var dir=dy>0?1:-1;
+  if(!atEdge(dir)){wheelAcc=0;return;}
+  wheelAcc+=dy;
+  if(Math.abs(wheelAcc)>=40){goTo(cur+dir);wheelAcc=0;}
+},{passive:true});
+var tY=0,tX=0,tT=0,tLock=0;
+window.addEventListener("touchstart",function(e){
+  if(e.touches.length!==1)return;
+  tY=e.touches[0].clientY;tX=e.touches[0].clientX;tT=Date.now();tLock=0;
+},{passive:true});
+window.addEventListener("touchmove",function(e){
+  if(mode!=="idle"||e.touches.length!==1)return;
+  var dy=tY-e.touches[0].clientY,dx=Math.abs(tX-e.touches[0].clientX);
+  if(!tLock&&(dy!==0||dx!==0))tLock=Math.abs(dy)>dx?1:-1;
+},{passive:true});
+window.addEventListener("touchend",function(e){
+  if(mode!=="idle"){tLock=0;return;}
+  var dy=tY-e.changedTouches[0].clientY;var dx=Math.abs(tX-e.changedTouches[0].clientX);var dt=Date.now()-tT;
+  var dist=Math.abs(dy);var vel=dist/Math.max(dt,1);
+  if(dist>dx&&(dist>44||(dt<300&&dist>18&&vel>.3))){
+    var dir=dy>0?1:-1;
+    if(atEdge(dir))goTo(cur+dir);
+  }
+  tLock=0;
+},{passive:true});
+window.addEventListener("keydown",function(e){
+  if(mode!=="idle")return;
+  if(e.key==="ArrowDown"||e.key==="PageDown"){if(atEdge(1))goTo(cur+1);}
+  else if(e.key==="ArrowUp"||e.key==="PageUp"){if(atEdge(-1))goTo(cur-1);}
+});
+deck.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");
+  if(g){goTo(parseInt(g.getAttribute("data-go"),10));}
+});
+
+/* ---------- 提示 ---------- */
+var toastT=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},2300);}
+
+/* ---------- 封面逐字翻转（28ms 逐字间隔，每次回到封面重播） ---------- */
+var title=document.getElementById("mainTitle");
+var titleText=title.textContent;title.textContent="";
+var chars=[];
+for(var ci=0;ci<titleText.length;ci++){var sp=document.createElement("span");sp.className="char";sp.textContent=titleText[ci];title.appendChild(sp);chars.push(sp);}
+var titleTimers=[];
+function playTitle(){
+  titleTimers.forEach(clearTimeout);titleTimers=[];
+  chars.forEach(function(c){c.classList.remove("visible");});
+  if(reduced){chars.forEach(function(c){c.classList.add("visible");});return;}
+  void title.offsetWidth;
+  chars.forEach(function(c,k){titleTimers.push(setTimeout(function(){c.classList.add("visible");},20+k*28));});
+}
+onActivate[0]=playTitle;
+
+/* ---------- 环境粒子画布（移动端10个 / 桌面18个） ---------- */
+var cvs=document.getElementById("fx"),ctx=cvs.getContext("2d");
+var dpr=Math.min(window.devicePixelRatio||1,1.5),parts=[],fxc={w:0,h:0},fxAcc=0,fxFrame=0,fxSizeT=null,fxLastH=window.innerHeight;
+var FXC=["#c69a4e","#9e2f2a","#5f7d55","#d9b878","#f3ead9"];
+function sizeFx(){
+  fxc.w=window.innerWidth;fxc.h=window.innerHeight;
+  cvs.width=Math.round(fxc.w*dpr);cvs.height=Math.round(fxc.h*dpr);
+  cvs.style.width=fxc.w+"px";cvs.style.height=fxc.h+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(reduced){parts=[];return;}
+  var n=isMobile?10:18;
+  parts=[];
+  for(var i=0;i<n;i++){
+    parts.push({x:Math.random()*fxc.w,y:Math.random()*fxc.h,r:1.4+Math.random()*2.8,vy:-(5+Math.random()*11),vx:(Math.random()-.5)*7,rot:Math.random()*6.28,vr:(Math.random()-.5)*.7,a:.12+Math.random()*.26,c:FXC[i%5],petal:Math.random()<.45});
+  }
+}
+function drawFx(dt){
+  if(reduced||!parts.length)return;
+  var m1=document.getElementById("modal"),m2=document.getElementById("prodModal");
+  if((m1&&m1.classList.contains("on"))||(m2&&m2.classList.contains("on"))){fxAcc=0;return;}
+  fxAcc+=dt;
+  if(isMobile&&(++fxFrame&1))return;
+  dt=Math.min(fxAcc,.08);fxAcc=0;
+  ctx.clearRect(0,0,fxc.w,fxc.h);
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];p.y+=p.vy*dt;p.x+=p.vx*dt;p.rot+=p.vr*dt;
+    if(p.y<-24){p.y=fxc.h+18;p.x=Math.random()*fxc.w;}
+    if(p.x<-24)p.x=fxc.w+20;if(p.x>fxc.w+24)p.x=-20;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;
+    if(p.petal){ctx.beginPath();ctx.ellipse(0,0,p.r*1.7,p.r*.8,0,0,6.283);ctx.fill();}
+    else{ctx.beginPath();ctx.arc(0,0,p.r*.45,0,6.283);ctx.fill();}
+    ctx.restore();
+  }
+}
+
+/* ---------- 04 村落热点 ---------- */
+(function(){
+  var box=document.getElementById("villageBox"),cap=document.getElementById("villageCap");
+  var pins=Array.prototype.slice.call(box.querySelectorAll(".hs"));
+  pins.forEach(function(p){p.addEventListener("click",function(ev){
+    ev.stopPropagation();
+    pins.forEach(function(x){x.classList.remove("on");});
+    p.classList.add("on");
+    cap.innerHTML="<b>"+p.textContent.trim()+"</b>　"+p.getAttribute("data-cap");
+  });});
+})();
+
+/* ---------- 06 材料聚光 ---------- */
+(function(){
+  var spot=document.getElementById("matSpot"),cap=document.getElementById("matCap");
+  var btns=Array.prototype.slice.call(document.querySelectorAll("[data-spot]"));
+  var txt={left:"<b>麦秆</b>　秆条剖细、编成三角，再串联成串——它是纹样的骨架与秩序。",right:"<b>绣线</b>　针脚疏密、色块层叠，把图腾与花草缝进布面——它是纹样的母题与肌理。"};
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    var side=b.getAttribute("data-spot");spot.style.left=side==="left"?"0":"50%";cap.innerHTML=txt[side];
+  });});
+})();
+
+/* ---------- 07 工序自动巡游 ---------- */
+(function(){
+  var box=document.getElementById("procSteps"),cap=document.getElementById("procCap");
+  var chips=Array.prototype.slice.call(box.querySelectorAll(".step"));
+  var k=0,timer=null;
+  function show(){chips.forEach(function(c,i){c.classList.toggle("on",i===k);});cap.innerHTML="<b>工序 "+(k+1)+" / "+chips.length+"</b>　"+chips[k].getAttribute("data-cap");}
+  function start(){show();clearInterval(timer);timer=setInterval(function(){if(mode==="idle"&&cur===6){k=(k+1)%chips.length;show();}},1150);}
+  box.addEventListener("click",function(e){var b=e.target.closest(".step");if(!b)return;k=chips.indexOf(b);show();});
+  onActivate[6]=function(){k=0;start();};
+})();
+
+/* ---------- 08 翻牌 ---------- */
+Array.prototype.slice.call(document.querySelectorAll(".flip")).forEach(function(f){
+  function flip(){f.classList.toggle("on");}
+  f.addEventListener("click",flip);
+  f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+});
+
+/* ---------- 10 三角串联动画 ---------- */
+(function(){
+  var svg=document.getElementById("chain");
+  var NS="http://www.w3.org/2000/svg";
+  var line=document.createElementNS(NS,"line");
+  line.setAttribute("x1","6");line.setAttribute("y1","72");line.setAttribute("x2","314");line.setAttribute("y2","72");
+  line.setAttribute("stroke","#c69a4e");line.setAttribute("stroke-width","1.6");line.setAttribute("stroke-dasharray","5 5");
+  line.setAttribute("class","thread");
+  svg.appendChild(line);
+  var idx=0;
+  for(var k=0;k<6;k++){
+    var x=4+k*46;
+    var up=document.createElementNS(NS,"polygon");
+    up.setAttribute("points",x+",70 "+(x+24)+",26 "+(x+48)+",70");
+    up.setAttribute("fill","rgba(158,47,42,.22)");up.setAttribute("stroke","#c69a4e");up.setAttribute("stroke-width","1.8");
+    up.setAttribute("class","tri");up.style.setProperty("--i",idx++);
+    svg.appendChild(up);
+    var dn=document.createElementNS(NS,"polygon");
+    dn.setAttribute("points",(x+23)+",26 "+(x+69)+",26 "+(x+46)+",70");
+    dn.setAttribute("fill","rgba(95,125,85,.22)");dn.setAttribute("stroke","#b6c46a");dn.setAttribute("stroke-width","1.6");
+    dn.setAttribute("class","tri");dn.style.setProperty("--i",idx++);
+    svg.appendChild(dn);
+  }
+  function replay(){svg.classList.remove("go");void svg.getBoundingClientRect();svg.classList.add("go");}
+  document.getElementById("chainBtn").addEventListener("click",replay);
+  onActivate[9]=replay;
+})();
+
+/* ---------- 11 造型放大 ---------- */
+(function(){
+  var box=document.getElementById("shapeBox");
+  box.addEventListener("click",function(e){
+    var on=box.classList.toggle("zoom");
+    if(on&&e.clientX){var r=box.getBoundingClientRect();box.style.setProperty("--zx",((e.clientX-r.left)/r.width*100)+"%");box.style.setProperty("--zy",((e.clientY-r.top)/r.height*100)+"%");}
+  });
+  box.addEventListener("pointermove",function(e){
+    if(!box.classList.contains("zoom"))return;
+    var r=box.getBoundingClientRect();
+    box.style.setProperty("--zx",((e.clientX-r.left)/r.width*100)+"%");
+    box.style.setProperty("--zy",((e.clientY-r.top)/r.height*100)+"%");
+  },{passive:true});
+})();
+
+/* ---------- 14 火焰旋转 ---------- */
+document.getElementById("fireStage").addEventListener("click",function(){
+  var el=this;el.classList.remove("spin-now");void el.offsetWidth;el.classList.add("spin-now");
+});
+
+/* ---------- 16 动物 ---------- */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".animal")),cap=document.getElementById("animalCap");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    cap.innerHTML="<b>"+b.getAttribute("data-name")+"</b>　"+b.getAttribute("data-cap");
+  });});
+})();
+
+/* ---------- 17 针法 ---------- */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".st")),cap=document.getElementById("stCap");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    cap.innerHTML="<b>"+b.getAttribute("data-name")+"</b>　"+b.getAttribute("data-desc");
+  });});
+})();
+
+/* ---------- 18 色彩 ---------- */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".col")),dot=document.getElementById("colDot"),nm=document.getElementById("colName"),mn=document.getElementById("colMean");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    var n=b.getAttribute("data-name"),m=b.getAttribute("data-mean");
+    dot.style.background=b.getAttribute("data-color");
+    nm.textContent=n+" · "+m;
+    mn.textContent="色彩象征依据公开民族文化资料，不同地区解释存在差异；页面不把某一解释绝对化。";
+  });});
+})();
+
+/* ---------- 19 方法：步骤巡游 + 图层开关 ---------- */
+(function(){
+  var box=document.getElementById("methodSteps"),cap=document.getElementById("methodCap");
+  var chips=Array.prototype.slice.call(box.querySelectorAll(".step"));
+  var k=0,timer=null;
+  function show(){chips.forEach(function(c,i){c.classList.toggle("on",i===k);});cap.innerHTML="<b>"+chips[k].textContent+"</b>　"+chips[k].getAttribute("data-cap");}
+  function start(){show();clearInterval(timer);timer=setInterval(function(){if(mode==="idle"&&cur===18){k=(k+1)%chips.length;show();}},1500);}
+  box.addEventListener("click",function(e){var b=e.target.closest(".step");if(!b)return;k=chips.indexOf(b);show();});
+  onActivate[18]=function(){k=0;start();};
+  Array.prototype.slice.call(document.querySelectorAll(".lt")).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var on=btn.classList.toggle("on");
+      var l=document.getElementById(btn.getAttribute("data-layer"));
+      if(l){if(on)l.classList.remove("hide");else l.classList.add("hide");}
+    });
+  });
+})();
+
+/* ---------- 弹层 ---------- */
+var modal=document.getElementById("modal"),modalBody=modal.querySelector(".modal-body"),modalCap=modal.querySelector(".modal-cap");
+function openModal(node,txt){modalBody.innerHTML="";modalBody.appendChild(node);modalCap.textContent=txt||"";modal.classList.add("on");modal.setAttribute("aria-hidden","false");}
+function closeModal(){modal.classList.remove("on");modal.setAttribute("aria-hidden","true");}
+modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest(".modal-x"))closeModal();});
+
+/* ---------- 20 系列缩略图 → 分层查看 ---------- */
+(function(){
+  var names=["菱花朝日 · 马樱花母题 × 三角骨架","麦浪虎纹 · 抽象虎面母题 × 方形回纹","索玛蝶影 · 蝶花母题 × 三角骨架","火焰星辰 · 火焰星月母题 × 三角骨架","羊角迎春 · 羊角卷草母题 × 团花骨架","鱼戏菱波 · 鱼莲水波母题 × 团花骨架"];
+  Array.prototype.slice.call(document.querySelectorAll(".ser-thumb")).forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-k");
+      var src=document.querySelector('#stageFinal .rset[data-k="'+k+'"]');
+      if(!src)return;
+      var clone=src.cloneNode(true);clone.classList.add("on");clone.style.pointerEvents="none";
+      openModal(clone,names[+k]);
+    });
+  });
+})();
+
+/* ---------- 21 叠加团花 ---------- */
+(function(){
+  var btn=document.getElementById("roseToggle"),card=document.getElementById("skTri");
+  btn.addEventListener("click",function(){
+    var on=card.classList.toggle("rose-on");
+    btn.classList.toggle("on",on);
+    btn.textContent=on?"收起团花，看回骨架":"叠加团花看一眼";
+  });
+})();
+
+/* ---------- 22 对比滑块 ---------- */
+(function(){
+  var range=document.getElementById("cmpRange"),stage=document.getElementById("cmpStage");
+  function upd(){stage.style.setProperty("--cut",range.value+"%");}
+  range.addEventListener("input",upd);upd();
+})();
+
+/* ---------- 23 色彩系统 ---------- */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll("#csOpts .opt")),tint=document.getElementById("csTint"),cap=document.getElementById("csCap");
+  var desc={"彝绣基调":"以黑、红、黄压住画面，气质热烈而稳重。","草编提亮":"引入麦秆的金黄与草绿，画面更明快、更有田野气。","冷色呼吸":"用青蓝与月白留出呼吸，像山间的水与天空。"};
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    var nm=b.getAttribute("data-name");
+    tint.style.setProperty("--tint",b.getAttribute("data-tint"));
+    cap.innerHTML="<b>"+nm+"</b>　"+desc[nm];
+  });});
+})();
+
+/* ---------- 24 边饰暂停 ---------- */
+(function(){
+  var st=document.getElementById("borderStage"),cap=document.getElementById("borderCap");
+  function toggle(){var p=st.classList.toggle("paused");cap.innerHTML=p?"<b>已暂停</b>　轻触边饰继续滚动。":"<b>滚动中</b>　上条为花草卷草，下条为鱼莲水波，循环单元首尾相接。";}
+  st.addEventListener("click",toggle);
+  st.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+})();
+
+/* ---------- 25 信息热点 ---------- */
+(function(){
+  var hs=Array.prototype.slice.call(document.querySelectorAll(".hs-wrap .hs")),t=document.getElementById("infoTitle"),p=document.getElementById("infoText");
+  hs.forEach(function(b){b.addEventListener("click",function(){
+    hs.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    t.textContent=b.getAttribute("data-title");p.textContent=b.getAttribute("data-text");
+  });});
+})();
+
+/* ---------- 26 母题库 ---------- */
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".lib")),cap=document.getElementById("libCap");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    cap.innerHTML="<b>"+b.getAttribute("data-name")+"</b>　"+b.getAttribute("data-cap");
+  });});
+})();
+
+/* ---------- 27-29 共创生成器 ---------- */
+var cs={sk:0,ro:0,cl:0};
+var SKNAME=["三角串联","菱形网格","团花放射"];
+var RONAME=["马樱花","抽象虎面","蝶花","火焰星辰","羊角卷草","鱼莲"];
+var CLNAME=["彝绣基调","草编提亮","冷色呼吸"];
+var TINT_CSS=["rgba(158,47,42,.18)","rgba(198,154,78,.24)","rgba(53,113,122,.20)"];
+var TINT_CV=["rgba(158,47,42,.34)","rgba(198,154,78,.34)","rgba(53,113,122,.32)"];
+function flash(el){if(!el||reduced)return;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");setTimeout(function(){el.classList.remove("pop");},500);}
+function applyCreate(anim){
+  var q=function(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));};
+  q('[data-role="skopt"]').forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-k")===cs.sk);});
+  q('[data-role="skimg"]').forEach(function(im){im.classList.toggle("on",+im.getAttribute("data-k")===cs.sk);});
+  q('[data-role="roopt"]').forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-k")===cs.ro);});
+  q('[data-role="roimg"]').forEach(function(im){im.classList.toggle("on",+im.getAttribute("data-k")===cs.ro);});
+  q('[data-role="clopt"]').forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-k")===cs.cl);});
+  var tint=document.getElementById("pvTint");if(tint)tint.style.setProperty("--tint",TINT_CSS[cs.cl]);
+  var sn=document.getElementById("signName"),st=document.getElementById("signText");
+  if(sn)sn.textContent=RONAME[cs.ro]+" · "+SKNAME[cs.sk]+" · "+CLNAME[cs.cl];
+  if(st)st.textContent="骨架来自草编"+SKNAME[cs.sk]+"结构，母题取自彝绣"+RONAME[cs.ro]+"，配色为"+CLNAME[cs.cl]+"。寓意签为规则组合的提案文案，不构成未经核实的吉祥承诺。";
+  if(anim){flash(document.getElementById("stageSk"));flash(document.getElementById("stageMt"));flash(document.getElementById("stageFinal"));}
+}
+Array.prototype.slice.call(document.querySelectorAll('[data-role="skopt"]')).forEach(function(b){b.addEventListener("click",function(){cs.sk=+b.getAttribute("data-k");applyCreate(true);});});
+Array.prototype.slice.call(document.querySelectorAll('[data-role="roopt"]')).forEach(function(b){b.addEventListener("click",function(){cs.ro=+b.getAttribute("data-k");applyCreate(true);});});
+Array.prototype.slice.call(document.querySelectorAll('[data-role="clopt"]')).forEach(function(b){b.addEventListener("click",function(){cs.cl=+b.getAttribute("data-k");applyCreate(true);});});
+document.getElementById("randBtn").addEventListener("click",function(){
+  cs.sk=Math.floor(Math.random()*3);cs.ro=Math.floor(Math.random()*6);cs.cl=Math.floor(Math.random()*3);
+  applyCreate(true);
+});
+document.getElementById("saveBtn").addEventListener("click",function(){
+  var st=document.getElementById("stageFinal");
+  var sk=st.querySelector(".sk.on"),ring=st.querySelector(".rset.on .ring"),core=st.querySelector(".rset.on .core");
+  if(!sk||!ring||!core){toast("纹样还在生成中，请稍候");return;}
+  try{
+    var S=1080,c=document.createElement("canvas");c.width=c.height=S;
+    var x=c.getContext("2d");
+    x.fillStyle="#f3ead9";x.fillRect(0,0,S,S);
+    var g=x.createRadialGradient(S/2,S*.45,40,S/2,S/2,S*.62);
+    g.addColorStop(0,"rgba(255,255,255,.92)");g.addColorStop(1,"rgba(233,220,196,0)");
+    x.fillStyle=g;x.fillRect(0,0,S,S);
+    x.globalAlpha=.55;x.drawImage(sk,0,0,S,S);x.globalAlpha=1;
+    x.drawImage(ring,0,0,S,S);x.drawImage(core,0,0,S,S);
+    x.globalCompositeOperation="soft-light";x.fillStyle=TINT_CV[cs.cl];x.fillRect(0,0,S,S);
+    x.globalCompositeOperation="source-over";
+    x.fillStyle="#9e2f2a";x.font="600 46px 'Noto Serif SC',serif";x.fillText("麦秆成菱 · 针线生花",64,S-104);
+    x.fillStyle="#6b5d4c";x.font="400 27px 'Noto Serif SC',serif";x.fillText(document.getElementById("signName").textContent,64,S-56);
+    var url=c.toDataURL("image/png");
+    var a=document.createElement("a");a.href=url;a.download="我的纹样.png";document.body.appendChild(a);a.click();a.remove();
+    toast("纹样卡片已生成，请查看下载");
+  }catch(err){toast("当前环境不支持直接下载，可长按纹样预览保存");}
+});
+applyCreate(false);
+
+/* ---------- 31 文创实物展示（样机卡片 + 分层弹层） ---------- */
+(function(){
+  var pm=document.getElementById("prodModal"),box=pm.querySelector(".pm-box"),stage=document.getElementById("pmStage");
+  var cards=Array.prototype.slice.call(document.querySelectorAll("#prodGrid .pcard"));
+  var psets=Array.prototype.slice.call(stage.querySelectorAll(".pset"));
+  var PRODUCTS=[
+    {t:"真丝方巾 · 菱花朝日",m:"材质提案：桑蚕丝斜纹绸 · 90×90cm 手工卷边",d:"米黄底上，马樱花绕成团花，三角骨架把花瓣串成节奏，四角回纹收边。系在颈间或背包带上，像把一朵春天带出了门，走过街巷，也走过季节。"},
+    {t:"复古口金小钱包 · 麦浪虎纹",m:"材质提案：提花织物 · 黄铜口金 · 掌心尺寸",d:"黑底压住红与黄，抽象虎面只取眉眼与额纹的几何走势，方形回纹一圈圈围住。开合之间一声轻响，像旧时光里递过来的体面与底气。"},
+    {t:"帆布托特包 · 火焰星辰",m:"材质提案：12 安加厚棉帆布 · 水性丝印",d:"橙红太阳居中，星月与火焰围着它跳。米白帆布兜得住书、菜和回家的路，也兜得住一整个热烈的彝家夜空。"},
+    {t:"拉链耳机包 · 鱼戏菱波",m:"材质提案：提花面料 · 金属拉链与编织挂绳",d:"青绿底上双鱼相向，莲心居中，水波用菱角般的折线起伏。小小一只，装着耳机，也装着一池会响的水。"},
+    {t:"方形抱枕 · 羊角迎春",m:"材质提案：棉麻提花 · 墨绿滚边 · 45×45cm",d:"墨绿底、金驼线，羊角卷草向四周舒展，团花骨架稳稳托住。抱在怀里，卷草的回旋像羊角，也像春天吹进窗子的第一缕风。"},
+    {t:"布面手账本 · 索玛蝶影",m:"材质提案：亚麻布面硬壳 · 米色绑带 · A5",d:"粉色底上，蝶与花两两相望，三角骨架把它们轻轻串起。翻开是纸，合上是布——把今天的琐碎，交给一枚蝶影保管。"},
+    {t:"陶瓷马克杯 · 花草卷草",m:"材质提案：米白釉陶瓷 · 贴花环绕",d:"花草卷草的二方连续边饰绕杯身一周，三角骨架把花叶连成不断的长线。倒上热茶，纹样跟着热气一起醒过来。"},
+    {t:"中式团扇 · 鱼莲团花",m:"材质提案：真丝绢面 · 竹柄 · 青绿流苏",d:"青绿双鱼绕着莲心游，六出团花外环层层收束。摇一摇，风从竹柄吹到眉眼，像把一片水田轻轻带进了手心。"}
+  ];
+  var pIdx=0,k=0,tour=null,userTouched=false;
+  var L={pat:true,shadow:true,prod:true,split:false};
+  function setLt(){
+    Array.prototype.slice.call(pm.querySelectorAll(".pm-lt[data-pl]")).forEach(function(b){
+      b.classList.toggle("on",!!L[b.getAttribute("data-pl")]);
+    });
+    document.getElementById("pmSplit").classList.toggle("on",L.split);
+    stage.classList.toggle("hide-pat",!L.pat);
+    stage.classList.toggle("hide-shadow",!L.shadow);
+    stage.classList.toggle("hide-prod",!L.prod);
+    stage.classList.toggle("split",L.split);
+  }
+  function openProd(i){
+    pIdx=(i+PRODUCTS.length)%PRODUCTS.length;
+    psets.forEach(function(s,n){s.classList.toggle("on",n===pIdx);s.classList.remove("pop");});
+    var p=PRODUCTS[pIdx];
+    document.getElementById("pmNo").textContent=("0"+(pIdx+1)).slice(-2)+" / 08";
+    document.getElementById("pmTitle").textContent=p.t;
+    document.getElementById("pmMeta").textContent=p.m;
+    document.getElementById("pmDesc").textContent=p.d;
+    L.pat=true;L.shadow=true;L.prod=true;L.split=false;
+    setLt();
+    pm.classList.add("on");pm.setAttribute("aria-hidden","false");
+    var curSet=psets[pIdx];
+    void curSet.offsetWidth;
+    curSet.classList.add("pop");
+    try{box.scrollTop=0;}catch(e){}
+  }
+  function closeProd(){
+    pm.classList.remove("on");pm.setAttribute("aria-hidden","true");
+  }
+  function stopTour(){
+    clearInterval(tour);tour=null;
+    cards.forEach(function(c){c.classList.remove("spot");});
+  }
+  function tourStep(){
+    if(mode!=="idle"||cur!==30||pm.classList.contains("on")||userTouched)return;
+    cards.forEach(function(c,n){c.classList.toggle("spot",n===k);});
+    k=(k+1)%cards.length;
+  }
+  function startTour(){
+    stopTour();
+    if(reduced)return;
+    k=0;
+    tour=setInterval(tourStep,1600);
+  }
+  onActivate[30]=function(){userTouched=false;startTour();};
+  cards.forEach(function(c){
+    c.addEventListener("click",function(){
+      userTouched=true;stopTour();
+      openProd(+c.getAttribute("data-p"));
+    });
+  });
+  Array.prototype.slice.call(pm.querySelectorAll(".pm-lt[data-pl]")).forEach(function(b){
+    b.addEventListener("click",function(){
+      var pl=b.getAttribute("data-pl");
+      L[pl]=!L[pl];
+      setLt();
+    });
+  });
+  document.getElementById("pmSplit").addEventListener("click",function(){
+    L.split=!L.split;
+    if(L.split){L.pat=true;L.shadow=true;L.prod=true;}
+    setLt();
+  });
+  document.getElementById("pmPrev").addEventListener("click",function(){openProd(pIdx-1);});
+  document.getElementById("pmNext").addEventListener("click",function(){openProd(pIdx+1);});
+  document.getElementById("pmClose").addEventListener("click",closeProd);
+  pm.addEventListener("click",function(e){if(e.target===pm)closeProd();});
+  window.addEventListener("keydown",function(e){
+    if(!pm.classList.contains("on"))return;
+    if(e.key==="Escape")closeProd();
+    else if(e.key==="ArrowLeft")openProd(pIdx-1);
+    else if(e.key==="ArrowRight")openProd(pIdx+1);
+  });
+})();
+
+/* ---------- 32 海报墙放大 ---------- */
+Array.prototype.slice.call(document.querySelectorAll(".poster-btn")).forEach(function(b){
+  b.addEventListener("click",function(){
+    var img=b.querySelector("img");
+    var c=document.createElement("img");c.src=img.src;c.alt=img.alt;c.className="modal-img";
+    openModal(c,b.getAttribute("data-cap"));
+  });
+});
+
+/* ---------- 尾部按钮 ---------- */
+document.getElementById("qrBox").addEventListener("click",function(){toast("长按识别二维码，即可打开这条 H5 分享给朋友");});
+document.getElementById("shareBtn").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){toast("链接已复制，去分享给朋友吧");},function(){toast("请长按复制浏览器地址分享");});
+  }else{toast("请长按复制浏览器地址分享");}
+});
+
+/* ---------- 初始化 ---------- */
+sizeFx();
+/* 移动端地址栏伸缩只触发小幅高度变化：忽略；真正的尺寸变化做防抖，避免每次 resize 都重建画布 */
+function onFxResize(){
+  if(Math.abs(window.innerWidth-fxc.w)<=2&&Math.abs(window.innerHeight-fxLastH)<160)return;
+  fxLastH=window.innerHeight;
+  clearTimeout(fxSizeT);
+  fxSizeT=setTimeout(sizeFx,140);
+}
+window.addEventListener("resize",onFxResize);
+window.addEventListener("orientationchange",function(){clearTimeout(fxSizeT);fxSizeT=setTimeout(sizeFx,220);});
+var h=parseInt((location.hash||"#/0").replace("#/",""),10);
+if(isNaN(h)||h<0||h>=N)h=0;
+cur=target=from=h;
+pages[h].classList.add("active");
+pages[h].style.transform="translate3d(0,0,0)";
+pages[h].style.opacity="1";
+updateMeta(h);
+revealRv(pages[h]);
+fireActivate(h);
+requestAnimationFrame(function(t){lastT=t;requestAnimationFrame(animate);});
+})();
+</script>
+</body>
+</html>
